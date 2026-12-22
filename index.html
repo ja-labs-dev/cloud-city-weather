@@ -341,6 +341,7 @@
       height: 17px;
       color: var(--text-muted);
       pointer-events: none;
+      z-index: 2;
     }
 
     .search-input {
@@ -383,6 +384,7 @@
       transform: translateY(-50%);
       width: 28px;
       height: 28px;
+      z-index: 2;
       border: none;
       border-radius: 50%;
       background: rgba(43, 36, 51, 0.08);
@@ -4219,24 +4221,83 @@
         };
       }
 
-      function requestGeolocation({ isInitial = false } = {}) {
-        if (!window.isSecureContext) {
-          if (isInitial && !state.weather) {
-            fetchWeather(DEFAULT_LOCATION, { persist: false, clearBanner: false });
-            showBanner("Browser GPS requires HTTPS on local networks. Search your city above—it will be saved automatically.", "info");
-          } else {
-            showBanner("Browser GPS is blocked on plain HTTP. Search your city above (saved automatically) or access CCW over HTTPS.", "info");
+      async function resolveIpLocation() {
+        const fetchJson = async (url, timeoutMs = 4500) => {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), timeoutMs);
+          try {
+            const res = await fetch(url, { signal: controller.signal });
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            return await res.json();
+          } finally {
+            clearTimeout(timer);
           }
+        };
+
+        const providers = [
+          async () => {
+            const d = await fetchJson("https://get.geojs.io/v1/ip/geo.json");
+            const lat = parseFloat(d.latitude);
+            const lon = parseFloat(d.longitude);
+            if (!Number.isFinite(lat) || !Number.isFinite(lon)) throw new Error("Invalid coords");
+            const name = d.city || d.region || d.country || "Current Location";
+            const subtitle = [d.region, d.country].filter((v) => v && v !== name).join(", ");
+            return { name, subtitle, latitude: lat, longitude: lon };
+          },
+          async () => {
+            const d = await fetchJson("https://ipwho.is/");
+            if (d.success === false) throw new Error("Lookup failed");
+            const lat = Number(d.latitude);
+            const lon = Number(d.longitude);
+            if (!Number.isFinite(lat) || !Number.isFinite(lon)) throw new Error("Invalid coords");
+            const name = d.city || d.region || d.country || "Current Location";
+            const subtitle = [d.region, d.country].filter((v) => v && v !== name).join(", ");
+            return { name, subtitle, latitude: lat, longitude: lon };
+          }
+        ];
+
+        for (const lookup of providers) {
+          try {
+            return await lookup();
+          } catch (_) {
+            // Try next provider
+          }
+        }
+        return null;
+      }
+
+      async function requestIpGeolocation({ isInitial = false } = {}) {
+        el.locateBtn.classList.add("loading");
+        el.locateBtn.disabled = true;
+        if (!state.weather) setLoading(true);
+
+        const place = await resolveIpLocation();
+        el.locateBtn.classList.remove("loading");
+        el.locateBtn.disabled = false;
+
+        if (place) {
+          el.cityInput.value = "";
+          el.clearBtn.classList.remove("visible");
+          closeSuggestions();
+          hideBanner();
+          if (!isInitial) {
+            showBanner(`Located near ${place.name} via IP (exact GPS requires HTTPS).`, "info");
+          }
+          fetchWeather(place, { persist: true, clearBanner: false });
           return;
         }
 
-        if (!("geolocation" in navigator)) {
-          if (isInitial) {
-            fetchWeather(DEFAULT_LOCATION, { persist: false, clearBanner: false });
-            showBanner("Geolocation isn't supported here. Search for any city above.", "info");
-          } else {
-            showBanner("Geolocation is not supported by your browser.", "error");
-          }
+        if (isInitial && !state.weather) {
+          fetchWeather(DEFAULT_LOCATION, { persist: false, clearBanner: false });
+          showBanner("Couldn't detect location automatically. Search your city above—it will be saved.", "info");
+        } else {
+          showBanner("Couldn't detect location via IP. Search your city above instead.", "error");
+        }
+      }
+
+      function requestGeolocation({ isInitial = false } = {}) {
+        if (!window.isSecureContext || !("geolocation" in navigator)) {
+          requestIpGeolocation({ isInitial });
           return;
         }
 
