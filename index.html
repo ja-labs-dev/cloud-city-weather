@@ -6,6 +6,11 @@
   <meta name="theme-color" content="#eef1f6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Cloud City">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+  <link rel="icon" type="image/svg+xml" href="icon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
   <title>Cloud City Weather · CCW</title>
   <style>
     :root {
@@ -4215,6 +4220,16 @@
       }
 
       function requestGeolocation({ isInitial = false } = {}) {
+        if (!window.isSecureContext) {
+          if (isInitial && !state.weather) {
+            fetchWeather(DEFAULT_LOCATION, { persist: false, clearBanner: false });
+            showBanner("Browser GPS requires HTTPS on local networks. Search your city above—it will be saved automatically.", "info");
+          } else {
+            showBanner("Browser GPS is blocked on plain HTTP. Search your city above (saved automatically) or access CCW over HTTPS.", "info");
+          }
+          return;
+        }
+
         if (!("geolocation" in navigator)) {
           if (isInitial) {
             fetchWeather(DEFAULT_LOCATION, { persist: false, clearBanner: false });
