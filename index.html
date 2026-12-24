@@ -2778,7 +2778,7 @@
         profile: loadProfile(),
         series: loadChartSeries(),
         selectedDayIndex: null,
-        dayDetailView: "list",
+        dayDetailView: "chart",
         draftProfile: null,
         weather: null,
         suggestions: [],
@@ -4546,8 +4546,8 @@
             const viewToggleHtml = dayHourNodes.length > 0
               ? `
                 <div class="day-view-toggle" role="group" aria-label="Hourly display mode">
-                  <button type="button" class="day-view-btn${state.dayDetailView === "list" ? " active" : ""}" data-view="list">Hourly</button>
                   <button type="button" class="day-view-btn${state.dayDetailView === "chart" ? " active" : ""}" data-view="chart">Graph</button>
+                  <button type="button" class="day-view-btn${state.dayDetailView === "list" ? " active" : ""}" data-view="list">Hourly</button>
                 </div>`
               : "";
 
