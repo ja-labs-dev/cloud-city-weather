@@ -577,31 +577,69 @@
     }
 
     /* Hero Section */
-    .hero {
-      text-align: center;
-      padding: 10px 6px 6px;
+    /* Combined Hero + Weather Summary Card (Space-Efficient Single Window) */
+    .hero-summary-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.9), rgba(248, 246, 251, 0.8));
+      border: 1px solid rgba(118, 110, 134, 0.19);
+      padding: 13px 14px;
       display: flex;
       flex-direction: column;
+      gap: 9px;
+    }
+
+    .hero-top {
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hero-left {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .location-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
     }
 
     .location-name {
       margin: 0;
-      font-size: 28px;
-      font-weight: 600;
+      font-size: 22px;
+      font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.15;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .location-sub {
-      margin: 4px 0 0;
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      display: inline-flex;
+      margin: 0;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.25;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .location-sub-place {
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .location-sub-time {
+      flex-shrink: 0;
+      white-space: nowrap;
     }
 
     .refresh-inline {
@@ -609,8 +647,9 @@
       background: rgba(43, 36, 51, 0.07);
       color: var(--text-secondary);
       border-radius: 50%;
-      width: 24px;
-      height: 24px;
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -623,92 +662,94 @@
       background: rgba(43, 36, 51, 0.14);
     }
 
+    .hero-cond-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .hero-condition {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .hero-hi-lo {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      display: inline-flex;
+      gap: 7px;
+    }
+
     .hero-temp-row {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 10px;
-      margin-top: 8px;
+      justify-content: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
     }
 
     .hero-icon {
-      width: 68px;
-      height: 68px;
+      width: 44px;
+      height: 44px;
       flex-shrink: 0;
     }
 
     .hero-temp {
-      font-size: 76px;
+      font-size: 52px;
       font-weight: 300;
       letter-spacing: -0.04em;
-      line-height: 1;
+      line-height: 0.95;
       background: linear-gradient(180deg, #2b2433 20%, #6d546a 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    .hero-condition {
-      margin-top: 5px;
-      font-size: 19px;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .hero-hi-lo {
-      margin-top: 4px;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--text-secondary);
-      display: inline-flex;
-      gap: 12px;
-    }
-
-    /* Weather Summary Card (Text Forecast) */
-    .summary-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.9), rgba(248, 246, 251, 0.8));
-      border: 1px solid rgba(118, 110, 134, 0.19);
+    /* Compact Weather Summary inside the Hero Card */
+    .summary-body {
+      padding-top: 9px;
+      border-top: 1px solid var(--card-border-soft);
       display: flex;
       flex-direction: column;
-      gap: 12px;
-    }
-
-    .summary-card .section-header {
-      margin-bottom: 0;
+      gap: 7px;
     }
 
     .summary-lead {
       margin: 0;
-      font-size: 14px;
-      line-height: 1.5;
+      font-size: 12.5px;
+      line-height: 1.4;
       color: var(--text-primary);
     }
 
     .summary-horizons {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 4px;
     }
 
     .summary-horizon-row {
       display: grid;
-      grid-template-columns: 88px 1fr;
-      align-items: start;
-      gap: 10px;
-      padding: 9px 11px;
-      border-radius: 13px;
-      background: rgba(244, 247, 252, 0.82);
+      grid-template-columns: 74px 1fr;
+      align-items: baseline;
+      gap: 7px;
+      padding: 5px 8px;
+      border-radius: 10px;
+      background: rgba(244, 247, 252, 0.85);
       border: 1px solid var(--card-border-soft);
     }
 
     .summary-horizon-meta {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: 0;
     }
 
     .summary-horizon-badge {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       color: var(--bespin-pink);
       letter-spacing: 0.01em;
@@ -716,48 +757,38 @@
     }
 
     .summary-horizon-time {
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 600;
       color: var(--text-muted);
-      line-height: 1.2;
+      line-height: 1.15;
+      white-space: nowrap;
     }
 
     .summary-horizon-text {
-      font-size: 13px;
-      line-height: 1.4;
+      font-size: 12px;
+      line-height: 1.32;
       color: var(--text-secondary);
     }
 
     .summary-notes {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      padding-top: 10px;
-      border-top: 1px solid var(--card-border-soft);
-    }
-
-    .summary-notes-title {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      color: var(--text-muted);
+      padding-top: 2px;
     }
 
     .summary-notes-list {
       display: flex;
-      flex-direction: column;
-      gap: 6px;
+      flex-wrap: wrap;
+      gap: 5px;
     }
 
     .summary-note-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      padding: 7px 10px;
-      border-radius: 11px;
-      font-size: 12.5px;
-      line-height: 1.35;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px;
+      border-radius: 9px;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.25;
       border: 1px solid transparent;
     }
 
@@ -780,11 +811,10 @@
     }
 
     .summary-note-dot {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
       border-radius: 50%;
       flex-shrink: 0;
-      margin-top: 5px;
     }
 
     .summary-note-item.bad .summary-note-dot { background: var(--bad-dot); }
@@ -1977,12 +2007,123 @@
       gap: 8px;
     }
 
+    .field-label-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     .field-label {
       font-size: 12px;
       font-weight: 700;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--text-muted);
+    }
+
+    .info-tip-btn {
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      border: 1px solid rgba(199, 100, 128, 0.36);
+      background: rgba(199, 100, 128, 0.1);
+      color: var(--bespin-pink);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+      flex-shrink: 0;
+      transition: background-color 0.16s, color 0.16s, border-color 0.16s;
+    }
+
+    .info-tip-btn:hover,
+    .info-tip-btn[aria-expanded="true"] {
+      background: var(--bespin-pink);
+      border-color: var(--bespin-pink);
+      color: #ffffff;
+    }
+
+    .info-tooltip {
+      display: none;
+      position: relative;
+      padding: 10px 12px;
+      border-radius: 13px;
+      background: #ffffff;
+      border: 1px solid rgba(199, 100, 128, 0.32);
+      box-shadow: 0 8px 22px rgba(54, 46, 72, 0.1);
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+    }
+
+    .info-tooltip.open {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info-tooltip-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .info-tooltip p {
+      margin: 0;
+    }
+
+    .info-tooltip strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .info-tooltip-example {
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: rgba(244, 247, 252, 0.9);
+      border: 1px solid var(--card-border-soft);
+      font-size: 11.5px;
+      color: var(--text-primary);
+    }
+
+    .field-help {
+      margin: -2px 0 0;
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .slider-feel-box {
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: rgba(244, 247, 252, 0.86);
+      border: 1px solid var(--card-border-soft);
+      font-size: 12px;
+      line-height: 1.35;
+      color: var(--text-secondary);
+    }
+
+    .slider-feel-box strong {
+      color: var(--text-primary);
+      font-weight: 700;
+    }
+
+    .slider-scale-marks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: -2px;
+      padding: 0 2px;
     }
 
     .field-value {
@@ -2211,7 +2352,14 @@
         display: none;
       }
       .hero-temp {
-        font-size: 66px;
+        font-size: 44px;
+      }
+      .hero-icon {
+        width: 38px;
+        height: 38px;
+      }
+      .location-name {
+        font-size: 19px;
       }
       .metric-value {
         font-size: 18.5px;
@@ -2221,8 +2369,8 @@
         gap: 5px;
       }
       .summary-horizon-row {
-        grid-template-columns: 78px 1fr;
-        gap: 8px;
+        grid-template-columns: 66px 1fr;
+        gap: 6px;
       }
       .day-hour-row {
         grid-template-columns: 46px 32px 1fr auto auto;
@@ -2322,13 +2470,7 @@
 
     <!-- Loading Skeleton -->
     <section id="loadingState" class="loading-state" aria-label="Loading weather">
-      <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0 6px;">
-        <div class="skel" style="width:180px;height:28px;"></div>
-        <div class="skel" style="width:130px;height:16px;"></div>
-        <div class="skel" style="width:170px;height:74px;margin-top:4px;"></div>
-        <div class="skel" style="width:140px;height:20px;"></div>
-      </div>
-      <div class="skel" style="height:210px;border-radius:22px;"></div>
+      <div class="skel" style="height:260px;border-radius:22px;"></div>
       <div class="skel" style="height:132px;border-radius:22px;"></div>
       <div class="metrics-grid">
         <div class="skel" style="height:90px;"></div>
@@ -2341,48 +2483,42 @@
 
     <!-- Main Weather Content -->
     <div id="weatherContent" class="weather-content hidden">
-      <!-- Hero Current Conditions -->
-      <section class="hero" aria-label="Current weather">
-        <h1 id="locationName" class="location-name">—</h1>
-        <p class="location-sub">
-          <span id="locationMeta">—</span>
-          <button id="refreshBtn" class="refresh-inline" type="button" aria-label="Refresh weather" title="Refresh weather">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
-              <polyline points="21 3 21 9 15 9"></polyline>
-            </svg>
-          </button>
-        </p>
-
-        <div class="hero-temp-row">
-          <div id="heroIcon" class="hero-icon" aria-hidden="true"></div>
-          <div id="heroTemp" class="hero-temp">--°</div>
+      <!-- Combined Location + Current Conditions + Plain-Text Weather Summary -->
+      <section id="summaryCard" class="card hero-summary-card" aria-label="Current weather and summary">
+        <div class="hero-top">
+          <div class="hero-left">
+            <div class="location-row">
+              <h1 id="locationName" class="location-name">—</h1>
+              <button id="refreshBtn" class="refresh-inline" type="button" aria-label="Refresh weather" title="Refresh weather">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
+                  <polyline points="21 3 21 9 15 9"></polyline>
+                </svg>
+              </button>
+            </div>
+            <p class="location-sub">
+              <span id="locationMeta" class="location-sub-place">—</span>
+              <span id="locationTime" class="location-sub-time"></span>
+            </p>
+            <div class="hero-cond-row">
+              <span id="heroCondition" class="hero-condition">—</span>
+              <span id="heroHiLo" class="hero-hi-lo">
+                <span>H: --°</span>
+                <span>L: --°</span>
+              </span>
+            </div>
+          </div>
+          <div class="hero-temp-row">
+            <div id="heroIcon" class="hero-icon" aria-hidden="true"></div>
+            <div id="heroTemp" class="hero-temp">--°</div>
+          </div>
         </div>
 
-        <div id="heroCondition" class="hero-condition">—</div>
-        <div id="heroHiLo" class="hero-hi-lo">
-          <span>H: --°</span>
-          <span>L: --°</span>
+        <div class="summary-body">
+          <p id="summaryLead" class="summary-lead">—</p>
+          <div id="summaryHorizons" class="summary-horizons" aria-label="Next 4, 8, and 12 hour forecast"></div>
+          <div id="summaryNotes" class="summary-notes" aria-label="Important weather information"></div>
         </div>
-      </section>
-
-      <!-- Plain-Text Weather Summary (Now + Next 4h / 8h / 12h + Important Info) -->
-      <section id="summaryCard" class="card summary-card" aria-label="Weather summary">
-        <div class="section-header">
-          <span class="section-title">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-              <polyline points="14 2 14 8 20 8"></polyline>
-              <line x1="8" y1="13" x2="16" y2="13"></line>
-              <line x1="8" y1="17" x2="13" y2="17"></line>
-            </svg>
-            Weather Summary
-          </span>
-          <span id="summarySpanNote" class="section-note">Now &amp; Next 12h</span>
-        </div>
-        <p id="summaryLead" class="summary-lead">—</p>
-        <div id="summaryHorizons" class="summary-horizons" aria-label="Next 4, 8, and 12 hour forecast"></div>
-        <div id="summaryNotes" class="summary-notes" aria-label="Important weather information"></div>
       </section>
 
       <!-- Personalized Comfort Verdict Card -->
@@ -2645,6 +2781,7 @@
           <span class="field-label">Ideal Feels-Like Temp</span>
           <span id="tempRangeValue" class="field-value">58° – 75°</span>
         </div>
+        <p id="tempHelpText" class="field-help">Uses apparent temperature (includes wind chill &amp; heat index). Within 6° of your range is marked borderline.</p>
         <div class="slider-row">
           <div class="field-label-row" style="font-size:12px;color:var(--text-secondary);">
             <span>Coolest comfortable</span>
@@ -2662,24 +2799,65 @@
       <!-- Max Humidity -->
       <div class="field-group">
         <div class="field-label-row">
-          <label class="field-label" for="humiditySlider">Max Humidity</label>
+          <span class="field-label-wrap">
+            <label class="field-label" for="humiditySlider">Max Humidity</label>
+            <button
+              type="button"
+              class="info-tip-btn"
+              data-tooltip="humidityTooltip"
+              aria-expanded="false"
+              aria-controls="humidityTooltip"
+              aria-label="Learn how relative humidity feels at different temperatures"
+              title="How relative humidity works"
+            >?</button>
+          </span>
           <span id="humiditySliderVal" class="field-value">70%</span>
         </div>
+        <p id="humidityHelpText" class="field-help">Highest relative humidity you’re comfortable with. Up to +10% above this counts as slightly humid; higher flags as too humid.</p>
+        <div id="humidityTooltip" class="info-tooltip" role="region" aria-label="Relative humidity explanation"></div>
         <input id="humiditySlider" type="range" min="30" max="100" step="5">
+        <div class="slider-scale-marks" aria-hidden="true">
+          <span>30% Dry</span>
+          <span>50% Comfy</span>
+          <span>70% Muggy</span>
+          <span>100% Damp</span>
+        </div>
+        <div id="humidityFeelBox" class="slider-feel-box">—</div>
       </div>
 
       <!-- Max Wind -->
       <div class="field-group">
         <div class="field-label-row">
-          <label class="field-label" for="windSlider">Max Wind Speed</label>
+          <span class="field-label-wrap">
+            <label class="field-label" for="windSlider">Max Wind Speed</label>
+            <button
+              type="button"
+              class="info-tip-btn"
+              data-tooltip="windTooltip"
+              aria-expanded="false"
+              aria-controls="windTooltip"
+              aria-label="Learn what max wind speed means"
+              title="How max wind speed works"
+            >?</button>
+          </span>
           <span id="windSliderVal" class="field-value">16 mph</span>
         </div>
+        <p id="windHelpText" class="field-help">Highest sustained wind you want outside. Above this feels breezy; much higher flags the hour as too windy.</p>
+        <div id="windTooltip" class="info-tooltip" role="region" aria-label="Wind speed explanation"></div>
         <input id="windSlider" type="range" min="8" max="65" step="1">
+        <div id="windScaleMarks" class="slider-scale-marks" aria-hidden="true">
+          <span>5 mph Calm</span>
+          <span>15 mph Breezy</span>
+          <span>25 mph Windy</span>
+          <span>40 mph Strong</span>
+        </div>
+        <div id="windFeelBox" class="slider-feel-box">—</div>
       </div>
 
       <!-- Rain Tolerance -->
       <div class="field-group">
         <span class="field-label">Rain Tolerance</span>
+        <p class="field-help">Sets whether light drizzle or rain/snow makes an hour uncomfortable (thunderstorms always flag uncomfortable).</p>
         <div id="rainSeg" class="segmented" role="group" aria-label="Rain tolerance">
           <button type="button" class="seg-btn" data-value="none">No Rain</button>
           <button type="button" class="seg-btn" data-value="light">Drizzle OK</button>
@@ -2690,6 +2868,7 @@
       <!-- Sky Preference -->
       <div class="field-group">
         <span class="field-label">Sky Vibe</span>
+        <p class="field-help">A gentle daytime preference on dry hours — nudges your comfort check without overriding temperature or rain.</p>
         <div id="skySeg" class="segmented" role="group" aria-label="Sky preference">
           <button type="button" class="seg-btn" data-value="any">Any Sky</button>
           <button type="button" class="seg-btn" data-value="sunny">Sunny</button>
@@ -2819,13 +2998,13 @@
         weatherContent: document.getElementById("weatherContent"),
         locationName: document.getElementById("locationName"),
         locationMeta: document.getElementById("locationMeta"),
+        locationTime: document.getElementById("locationTime"),
         refreshBtn: document.getElementById("refreshBtn"),
         heroIcon: document.getElementById("heroIcon"),
         heroTemp: document.getElementById("heroTemp"),
         heroCondition: document.getElementById("heroCondition"),
         heroHiLo: document.getElementById("heroHiLo"),
         summaryCard: document.getElementById("summaryCard"),
-        summarySpanNote: document.getElementById("summarySpanNote"),
         summaryLead: document.getElementById("summaryLead"),
         summaryHorizons: document.getElementById("summaryHorizons"),
         summaryNotes: document.getElementById("summaryNotes"),
@@ -2878,10 +3057,18 @@
         maxTempLabel: document.getElementById("maxTempLabel"),
         minTempSlider: document.getElementById("minTempSlider"),
         maxTempSlider: document.getElementById("maxTempSlider"),
+        tempHelpText: document.getElementById("tempHelpText"),
         humiditySlider: document.getElementById("humiditySlider"),
         humiditySliderVal: document.getElementById("humiditySliderVal"),
+        humidityHelpText: document.getElementById("humidityHelpText"),
+        humidityTooltip: document.getElementById("humidityTooltip"),
+        humidityFeelBox: document.getElementById("humidityFeelBox"),
         windSlider: document.getElementById("windSlider"),
         windSliderVal: document.getElementById("windSliderVal"),
+        windHelpText: document.getElementById("windHelpText"),
+        windTooltip: document.getElementById("windTooltip"),
+        windScaleMarks: document.getElementById("windScaleMarks"),
+        windFeelBox: document.getElementById("windFeelBox"),
         rainSeg: document.getElementById("rainSeg"),
         skySeg: document.getElementById("skySeg")
       };
@@ -4065,6 +4252,19 @@
         return parts.join(", ") + ".";
       }
 
+      function formatCompactHourRange(startIso, endIso) {
+        if (!startIso || !endIso) return "";
+        const sh = parseInt(startIso.slice(11, 13), 10);
+        const eh = parseInt(endIso.slice(11, 13), 10);
+        if (Number.isNaN(sh) || Number.isNaN(eh)) return "";
+        const sPer = sh >= 12 ? "PM" : "AM";
+        const ePer = eh >= 12 ? "PM" : "AM";
+        const s12 = sh % 12 === 0 ? 12 : sh % 12;
+        const e12 = eh % 12 === 0 ? 12 : eh % 12;
+        if (sPer === ePer) return `${s12}–${e12} ${ePer}`;
+        return `${s12}${sPer[0]}–${e12}${ePer[0]}`;
+      }
+
       // Render Plain-Text Weather Summary (Now + Next 4h / 8h / 12h + Important Info)
       function renderWeatherSummary(data, startIdx) {
         const cur = data.current;
@@ -4081,19 +4281,22 @@
         }
         const all12 = [currentNode, ...next12];
 
-        // 1. Lead Narrative: Current Conditions + Overall Next 12 Hours
+        // 1. Compact Lead Narrative (Now + Next 12 Hours without repeating hero city/temp)
         const curDir = compassDirection(cur.wind_direction_10m);
         const curFeelsGap = Math.abs(cur.apparent_temperature - cur.temperature_2m);
-        const feelsClause = curFeelsGap >= 1.8 ? ` (feels like ${formatTemp(cur.apparent_temperature)})` : "";
         const curGust = cur.wind_gusts_10m ?? currentNode.gusts;
         const gustClause = curGust != null && curGust >= 30 && curGust >= cur.wind_speed_10m + 10
-          ? ` (gusting to ${formatWind(curGust)})`
+          ? ` (gusts ${formatWind(curGust)})`
           : "";
         const windClause = cur.wind_speed_10m < 5
-          ? "calm winds"
-          : `${windDescription(cur.wind_speed_10m).toLowerCase()} ${formatWind(cur.wind_speed_10m)}${curDir ? " " + curDir : ""} wind${gustClause}`;
+          ? "calm wind"
+          : `${formatWind(cur.wind_speed_10m)}${curDir ? " " + curDir : ""} wind${gustClause}`;
 
-        const nowSentence = `Currently ${formatTemp(cur.temperature_2m)}${feelsClause} under ${conditionPhrase(cur.weather_code)}, with ${windClause} and ${Math.round(cur.relative_humidity_2m)}% humidity.`;
+        const nowParts = [];
+        if (curFeelsGap >= 1.8) nowParts.push(`Feels like ${formatTemp(cur.apparent_temperature)}`);
+        nowParts.push(windClause);
+        nowParts.push(`${Math.round(cur.relative_humidity_2m)}% humidity`);
+        const nowLead = nowParts[0].charAt(0).toUpperCase() + nowParts[0].slice(1) + (nowParts.length > 1 ? `, ${nowParts.slice(1).join(", ")}.` : ".");
 
         let next12Sentence = "";
         if (next12.length > 0) {
@@ -4101,20 +4304,24 @@
           const min12 = Math.min(...temps12);
           const max12 = Math.max(...temps12);
           const end12 = next12[next12.length - 1];
-          const maxIdx = temps12.indexOf(max12);
-          const minIdx = temps12.indexOf(min12);
+          const dispCur = Math.round(toDisplayTemp(cur.temperature_2m));
+          const dispMax = Math.round(toDisplayTemp(max12));
+          const dispMin = Math.round(toDisplayTemp(min12));
+          const dispEnd = Math.round(toDisplayTemp(end12.temp));
 
           let tempArc = "";
-          if (max12 - min12 < 2.2) {
-            tempArc = `temperatures will hold steady near ${formatTemp(end12.temp)}`;
-          } else if (maxIdx > 0 && maxIdx < temps12.length - 1 && max12 - end12.temp >= 2) {
-            tempArc = `temperatures will climb to ${formatTemp(max12)} before cooling to ${formatTemp(end12.temp)}`;
-          } else if (minIdx > 0 && minIdx < temps12.length - 1 && end12.temp - min12 >= 2) {
-            tempArc = `temperatures will dip to ${formatTemp(min12)} before warming to ${formatTemp(end12.temp)}`;
-          } else if (end12.temp > cur.temperature_2m) {
-            tempArc = `temperatures will rise toward ${formatTemp(max12)}`;
+          if (dispMax - dispMin <= 3) {
+            tempArc = `steady near ${formatTemp(end12.temp)}`;
+          } else if (dispMax - dispCur >= 2 && dispMax - dispEnd >= 2) {
+            tempArc = `rising to ${formatTemp(max12)} then cooling to ${formatTemp(end12.temp)}`;
+          } else if (dispCur - dispMin >= 2 && dispEnd - dispMin >= 2) {
+            tempArc = `dipping to ${formatTemp(min12)} then warming to ${formatTemp(end12.temp)}`;
+          } else if (dispEnd - dispCur >= 2) {
+            tempArc = `warming to ${formatTemp(max12)}`;
+          } else if (dispCur - dispEnd >= 2) {
+            tempArc = `cooling to ${formatTemp(min12)}`;
           } else {
-            tempArc = `temperatures will cool toward ${formatTemp(min12)}`;
+            tempArc = `holding near ${formatTemp(end12.temp)}`;
           }
 
           const wetHours = next12.filter((n) => getPrecipClass(n.code) !== "dry" || n.pop >= 35);
@@ -4127,50 +4334,50 @@
             const firstStorm = wetHours.find((n) => [95, 96, 99].includes(n.code));
             const currentlyWet = getPrecipClass(cur.weather_code) !== "dry";
             if (currentlyWet && wetHours.length >= 8) {
-              precipArc = `with ${firstWetLabel} continuing at times`;
+              precipArc = `${firstWetLabel} continuing`;
             } else if (currentlyWet) {
-              precipArc = `with ${firstWetLabel} tapering off after ${wetHours[wetHours.length - 1].label}`;
+              precipArc = `${firstWetLabel} ending after ${wetHours[wetHours.length - 1].label}`;
             } else if (firstStorm && firstStorm !== firstWet) {
-              precipArc = `with ${firstWetLabel} starting around ${firstWet.label} and thunderstorms around ${firstStorm.label}`;
+              precipArc = `${firstWetLabel} around ${firstWet.label} & storms by ${firstStorm.label}`;
             } else {
-              precipArc = `with ${firstWetLabel} possible starting around ${firstWet.label}`;
+              precipArc = `${firstWetLabel} possible by ${firstWet.label}`;
             }
           } else {
             const dom12 = dominantCode(next12);
-            precipArc = `staying dry with ${conditionPhrase(dom12)}`;
+            precipArc = `dry with ${conditionPhrase(dom12)}`;
           }
 
-          next12Sentence = ` Over the next 12 hours, ${tempArc}, ${precipArc}.`;
+          next12Sentence = ` Next 12h: ${tempArc}, ${precipArc}.`;
         }
 
-        el.summaryLead.textContent = nowSentence + next12Sentence;
+        el.summaryLead.textContent = nowLead + next12Sentence;
 
-        // 2. Structured 4-Hour, 8-Hour & 12-Hour Outlook Rows
+        // 2. Compact 4-Hour, 8-Hour & 12-Hour Outlook Rows
         const blocks = [
           {
-            badge: "Next 4 hrs",
+            badge: "Next 4h",
             nodes: next12.slice(0, 4),
-            startLabel: formatHourLabel(currentNode.hourIso),
+            startIso: currentNode.hourIso,
             refTemp: cur.temperature_2m
           },
           {
-            badge: "4–8 hrs",
+            badge: "4–8h",
             nodes: next12.slice(4, 8),
-            startLabel: next12[3] ? next12[3].label : "",
+            startIso: next12[3] ? next12[3].hourIso : "",
             refTemp: next12[3] ? next12[3].temp : cur.temperature_2m
           },
           {
-            badge: "8–12 hrs",
+            badge: "8–12h",
             nodes: next12.slice(8, 12),
-            startLabel: next12[7] ? next12[7].label : "",
+            startIso: next12[7] ? next12[7].hourIso : "",
             refTemp: next12[7] ? next12[7].temp : cur.temperature_2m
           }
         ].filter((b) => b.nodes.length > 0);
 
         el.summaryHorizons.innerHTML = blocks
           .map((b) => {
-            const endLbl = b.nodes[b.nodes.length - 1].label;
-            const rangeLbl = b.startLabel && endLbl ? `${b.startLabel} – ${endLbl}` : endLbl;
+            const endIso = b.nodes[b.nodes.length - 1].hourIso;
+            const rangeLbl = formatCompactHourRange(b.startIso, endIso);
             const desc = describeHorizonBlock(b.nodes, b.refTemp);
             return `
               <div class="summary-horizon-row">
@@ -4184,7 +4391,7 @@
           })
           .join("");
 
-        // 3. Important Weather Information ("Heads Up")
+        // 3. Compact Important Weather Info Chips
         const notes = [];
 
         // A. Thunderstorms / Hail
@@ -4192,12 +4399,12 @@
         if (stormNodes.length > 0) {
           const hasHail = stormNodes.some((n) => [96, 99].includes(n.code));
           const spanText = stormNodes.length === 1
-            ? `around ${stormNodes[0].label}`
-            : `between ${stormNodes[0].label} and ${stormNodes[stormNodes.length - 1].label}`;
+            ? stormNodes[0].label
+            : `${stormNodes[0].label}–${stormNodes[stormNodes.length - 1].label}`;
           notes.push({
             level: "bad",
             priority: 1,
-            text: `${hasHail ? "Thunderstorms with hail potential" : "Thunderstorm risk"} ${spanText}.`
+            text: `${hasHail ? "Storms & hail" : "Storms"} ${spanText}`
           });
         }
 
@@ -4205,12 +4412,12 @@
         const iceNodes = all12.filter((n) => [56, 57, 66, 67].includes(n.code));
         if (iceNodes.length > 0) {
           const spanText = iceNodes.length === 1
-            ? `around ${iceNodes[0].label}`
-            : `from ${iceNodes[0].label} to ${iceNodes[iceNodes.length - 1].label}`;
+            ? iceNodes[0].label
+            : `${iceNodes[0].label}–${iceNodes[iceNodes.length - 1].label}`;
           notes.push({
             level: "bad",
             priority: 2,
-            text: `Freezing precipitation and icy surfaces possible ${spanText}.`
+            text: `Ice / freezing precip ${spanText}`
           });
         }
 
@@ -4223,15 +4430,15 @@
           notes.push({
             level: totalSnowCm >= 5 ? "bad" : "warn",
             priority: 3,
-            text: `Snow accumulation around ${formatSnowAmount(totalSnowCm)} expected over the next 12 hours.`
+            text: `Snow ~${formatSnowAmount(totalSnowCm)} (12h)`
           });
         } else if (totalPrecipMm >= 1.5 || maxPop12 >= 50) {
-          const amtText = totalPrecipMm >= 0.5 ? ` (~${formatPrecipAmount(totalPrecipMm)} total)` : "";
-          const peakText = peakPopNode ? `, peaking at ${maxPop12}% around ${peakPopNode.label}` : "";
+          const amtText = totalPrecipMm >= 0.5 ? ` · ~${formatPrecipAmount(totalPrecipMm)}` : "";
+          const peakText = peakPopNode ? ` ${maxPop12}% at ${peakPopNode.label}` : ` ${maxPop12}%`;
           notes.push({
             level: totalPrecipMm >= 12 ? "bad" : "warn",
             priority: 3,
-            text: `Wet weather ahead${peakText}${amtText}.`
+            text: `Rain peak${peakText}${amtText}`
           });
         }
 
@@ -4239,11 +4446,11 @@
         const maxGustNode = all12.reduce((best, n) => (n.gusts > best.gusts ? n : best), all12[0]);
         const maxWindNode = all12.reduce((best, n) => (n.wind > best.wind ? n : best), all12[0]);
         if (maxGustNode && (maxGustNode.gusts >= 38 || maxWindNode.wind >= 28)) {
-          const when = maxGustNode.isNow ? "right now" : `around ${maxGustNode.label}`;
+          const when = maxGustNode.isNow ? "now" : maxGustNode.label;
           notes.push({
             level: maxGustNode.gusts >= 65 ? "bad" : "warn",
             priority: 4,
-            text: `Windy conditions with gusts up to ${formatWind(maxGustNode.gusts)} ${when}.`
+            text: `Gusts ${formatWind(maxGustNode.gusts)} (${when})`
           });
         }
 
@@ -4253,12 +4460,12 @@
         const fogNodes = all12.filter((n) => [45, 48].includes(n.code));
         if ((minVisNode && minVisNode.visibility < 3000) || fogNodes.length > 0) {
           const target = minVisNode && minVisNode.visibility < 3000 ? minVisNode : fogNodes[0];
-          const visText = minVisNode && minVisNode.visibility < 3000 ? ` (down to ${formatVisibility(minVisNode.visibility)})` : "";
-          const when = target.isNow ? "now" : `around ${target.label}`;
+          const visText = minVisNode && minVisNode.visibility < 3000 ? ` ${formatVisibility(minVisNode.visibility)}` : "";
+          const when = target.isNow ? "now" : target.label;
           notes.push({
             level: minVisNode && minVisNode.visibility < 800 ? "bad" : "warn",
             priority: 5,
-            text: `Reduced visibility / fog ${when}${visText}.`
+            text: `Low vis${visText} (${when})`
           });
         }
 
@@ -4266,18 +4473,18 @@
         const coldestNode = all12.reduce((a, b) => (b.temp < a.temp ? b : a));
         const hottestFeelsNode = all12.reduce((a, b) => (b.feels > a.feels ? b : a));
         if (coldestNode.temp <= 0) {
-          const when = coldestNode.isNow ? "currently" : `by ${coldestNode.label}`;
+          const when = coldestNode.isNow ? "now" : `by ${coldestNode.label}`;
           notes.push({
             level: coldestNode.temp <= -10 ? "bad" : "warn",
             priority: 6,
-            text: `Freezing temperatures (${formatTemp(coldestNode.temp)}) ${when} — watch for frost or slick spots.`
+            text: `Freezing ${formatTemp(coldestNode.temp)} ${when}`
           });
         } else if (hottestFeelsNode.feels >= 32) {
-          const when = hottestFeelsNode.isNow ? "now" : `around ${hottestFeelsNode.label}`;
+          const when = hottestFeelsNode.isNow ? "now" : hottestFeelsNode.label;
           notes.push({
             level: hottestFeelsNode.feels >= 38 ? "bad" : "warn",
             priority: 6,
-            text: `High heat index: feels like ${formatTemp(hottestFeelsNode.feels)} ${when} — stay hydrated.`
+            text: `Heat index ${formatTemp(hottestFeelsNode.feels)} (${when})`
           });
         }
 
@@ -4288,14 +4495,14 @@
           notes.push({
             level: "info",
             priority: 7,
-            text: `Notable ${formatTempDelta(tempSwing)} temperature swing over the next 12 hours (${formatTemp(loNode.temp)} to ${formatTemp(hiNode.temp)}).`
+            text: `${formatTempDelta(tempSwing)} swing (${formatTemp(loNode.temp)}–${formatTemp(hiNode.temp)})`
           });
         } else if (Math.abs(cur.apparent_temperature - cur.temperature_2m) >= 3) {
-          const feelType = cur.apparent_temperature < cur.temperature_2m ? "Wind chill makes it feel" : "Humidity makes it feel";
+          const feelLabel = cur.apparent_temperature < cur.temperature_2m ? "Wind chill" : "Heat index";
           notes.push({
             level: "info",
             priority: 7,
-            text: `${feelType} ${formatTempDelta(cur.apparent_temperature - cur.temperature_2m)} ${cur.apparent_temperature < cur.temperature_2m ? "colder" : "warmer"} than the air temperature.`
+            text: `${feelLabel} ${formatTemp(cur.apparent_temperature)}`
           });
         }
 
@@ -4305,11 +4512,11 @@
           const peakUvNode = uvNodes.reduce((a, b) => (b.uv > a.uv ? b : a));
           if (peakUvNode.uv >= 3) {
             const cat = uvCategory(peakUvNode.uv);
-            const when = peakUvNode.isNow ? "now" : `around ${peakUvNode.label}`;
+            const when = peakUvNode.isNow ? "now" : peakUvNode.label;
             notes.push({
               level: peakUvNode.uv >= 6 ? "warn" : "info",
               priority: peakUvNode.uv >= 6 ? 5.5 : 8,
-              text: `${cat} UV index (${peakUvNode.uv.toFixed(0)}) ${when}${peakUvNode.uv >= 6 ? " — sun protection recommended" : ""}.`
+              text: `${cat} UV ${peakUvNode.uv.toFixed(0)} (${when})`
             });
           }
         }
@@ -4320,13 +4527,13 @@
           notes.push({
             level: maxDewNode.dewPoint >= 22 ? "warn" : "info",
             priority: 9,
-            text: `Muggy air ahead with dew points near ${formatTemp(maxDewNode.dewPoint)}.`
+            text: `Muggy · dew pt ${formatTemp(maxDewNode.dewPoint)}`
           });
         } else if (cur.relative_humidity_2m <= 25) {
           notes.push({
             level: "info",
             priority: 9,
-            text: `Very dry air (${Math.round(cur.relative_humidity_2m)}% humidity).`
+            text: `Dry air (${Math.round(cur.relative_humidity_2m)}%)`
           });
         }
 
@@ -4349,7 +4556,7 @@
           notes.push({
             level: "info",
             priority: 10,
-            text: upcomingSun.map((s) => `${s.label} at ${s.time}`).join(" · ") + "."
+            text: upcomingSun.map((s) => `${s.label} ${s.time}`).join(" · ")
           });
         }
 
@@ -4358,7 +4565,7 @@
           notes.unshift({
             level: "info",
             priority: 0,
-            text: "No major weather hazards expected over the next 12 hours."
+            text: "No hazards next 12h"
           });
         }
 
@@ -4366,15 +4573,14 @@
         const topNotes = notes.slice(0, 5);
 
         el.summaryNotes.innerHTML = `
-          <span class="summary-notes-title">Important Weather Info</span>
           <div class="summary-notes-list">
             ${topNotes
               .map(
                 (n) => `
-              <div class="summary-note-item ${n.level}">
+              <span class="summary-note-item ${n.level}">
                 <span class="summary-note-dot" aria-hidden="true"></span>
                 <span>${escapeHtml(n.text)}</span>
-              </div>`
+              </span>`
               )
               .join("")}
           </div>
@@ -4617,8 +4823,10 @@
 
         // Hero
         el.locationName.textContent = loc.name;
-        const timeText = cur.time ? `Updated ${formatClockTime(cur.time)}` : "";
-        el.locationMeta.textContent = [loc.subtitle, timeText].filter(Boolean).join(" • ");
+        el.locationMeta.textContent = loc.subtitle || "";
+        el.locationTime.textContent = cur.time
+          ? `${loc.subtitle ? "· " : ""}${formatClockTime(cur.time)}`
+          : "";
 
         el.heroIcon.innerHTML = getWeatherSvg(info.icon);
         el.heroTemp.textContent = formatTemp(cur.temperature_2m);
@@ -4746,6 +4954,88 @@
         }).join("");
       }
 
+      function getHumidityFeelGuide(pct) {
+        const warmRef = state.unit === "F" ? "75°F+" : "24°C+";
+        if (pct <= 40) {
+          return {
+            label: "Dry & Crisp",
+            desc: "Very low moisture — great if you dislike any stickiness, though cool/dry days are most likely to pass."
+          };
+        }
+        if (pct <= 55) {
+          return {
+            label: "Comfortable Sweet Spot",
+            desc: "Generally pleasant and fresh across both mild and warm days for most people."
+          };
+        }
+        if (pct <= 65) {
+          return {
+            label: "Mildly Noticeable",
+            desc: `Comfortable in cool air; starts feeling slightly sticky once temps climb into ${warmRef}.`
+          };
+        }
+        if (pct <= 75) {
+          return {
+            label: "Humid When Warm",
+            desc: `Often feels muggy at ${warmRef}, while still feeling fine or crisp on cooler days.`
+          };
+        }
+        if (pct <= 85) {
+          return {
+            label: "Very Humid",
+            desc: "Heavy and sticky in warm weather, or noticeably damp and misty when cool."
+          };
+        }
+        return {
+          label: "Saturated / Any Humidity",
+          desc: "Allows muggy summer air, fog, and damp misty conditions without flagging humidity."
+        };
+      }
+
+      function getWindFeelGuide(kmh) {
+        if (kmh < 12) {
+          return {
+            label: "Calm / Light Air",
+            desc: "Barely felt on your face; leaves barely stir. Very strict for outdoor breeze."
+          };
+        }
+        if (kmh < 20) {
+          return {
+            label: "Light Breeze",
+            desc: "Pleasant gentle airflow; leaves rustle and flags softly move."
+          };
+        }
+        if (kmh < 29) {
+          return {
+            label: "Moderate Breeze",
+            desc: "Noticeable breeze; moves hair, loose jackets, and small branches."
+          };
+        }
+        if (kmh < 39) {
+          return {
+            label: "Breezy / Fresh Wind",
+            desc: "Small trees sway; hats and umbrellas start getting tricky."
+          };
+        }
+        if (kmh < 52) {
+          return {
+            label: "Windy",
+            desc: "Walking or biking into the wind takes effort; noticeable wind chill when cool."
+          };
+        }
+        return {
+          label: "Strong Wind",
+          desc: "Only flags genuinely blustery, tough outdoor wind conditions."
+        };
+      }
+
+      function closeAllProfileTooltips() {
+        el.profileModal.querySelectorAll(".info-tooltip.open").forEach((tip) => tip.classList.remove("open"));
+        el.profileModal.querySelectorAll(".info-tip-btn[aria-expanded=\"true\"]").forEach((btn) => {
+          btn.setAttribute("aria-expanded", "false");
+        });
+      }
+
       function syncDraftToModal() {
         const d = state.draftProfile;
         if (!d) return;
@@ -4756,12 +5046,52 @@
         el.minTempLabel.textContent = formatTemp(d.minTempC);
         el.maxTempLabel.textContent = formatTemp(d.maxTempC);
         el.tempRangeValue.textContent = `${formatTemp(d.minTempC)} – ${formatTemp(d.maxTempC)}`;
+        el.tempHelpText.textContent = `Uses apparent temperature (factoring in wind chill & heat index). Within ${formatTempDelta(3.5)} outside your range counts as borderline.`;
 
         el.humiditySlider.value = String(d.maxHumidity);
         el.humiditySliderVal.textContent = `${d.maxHumidity}%`;
+        const humWarnCap = Math.min(100, d.maxHumidity + 10);
+        el.humidityHelpText.textContent = d.maxHumidity >= 100
+          ? "At 100%, humidity will never mark the weather uncomfortable."
+          : `OK up to ${d.maxHumidity}%. Between ${d.maxHumidity + 1}% and ${humWarnCap}% flags as slightly humid; above ${humWarnCap}% flags as too humid.`;
+        const humGuide = getHumidityFeelGuide(d.maxHumidity);
+        el.humidityFeelBox.innerHTML = `<strong>${d.maxHumidity}% — ${humGuide.label}:</strong> ${escapeHtml(humGuide.desc)}`;
+
+        const exCool = state.unit === "F" ? "60°F" : "16°C";
+        const exCoolDew = state.unit === "F" ? "50°F" : "10°C";
+        const exHot = state.unit === "F" ? "90°F" : "32°C";
+        const exHotDew = state.unit === "F" ? "79°F" : "26°C";
+        el.humidityTooltip.innerHTML = `
+          <div class="info-tooltip-title">
+            <span>Why Relative Humidity Feels Different by Temp</span>
+          </div>
+          <p><strong>Relative humidity (%)</strong> measures how full of moisture the air is <em>at its current temperature</em> — and warm air holds far more water vapor than cool air.</p>
+          <div class="info-tooltip-example">
+            <strong>Example:</strong> <strong>70% humidity at ${exCool}</strong> feels cool and comfortable (dew point ~${exCoolDew}), while <strong>70% humidity at ${exHot}</strong> feels hot, sticky, and oppressive (dew point ~${exHotDew}) because warm air carries nearly 3× as much moisture.
+          </div>
+          <p><strong>General guide:</strong> 30–55% usually feels comfortable, 60–70% starts feeling muggy when it’s warm, and 75%+ feels noticeably humid or damp.</p>
+        `;
 
         el.windSlider.value = String(d.maxWindKmh);
         el.windSliderVal.textContent = formatWind(d.maxWindKmh);
+        const windBuffer = state.unit === "F" ? "5 mph" : "8 km/h";
+        const windWarnCap = formatWind(d.maxWindKmh + 8);
+        el.windHelpText.textContent = `Sustained wind OK up to ${formatWind(d.maxWindKmh)}. Up to ${windWarnCap} (+${windBuffer}) flags as breezy; higher flags as too windy.`;
+        el.windScaleMarks.innerHTML = state.unit === "F"
+          ? "<span>5 mph Calm</span><span>15 mph Breezy</span><span>25 mph Windy</span><span>40 mph Strong</span>"
+          : "<span>8 km/h Calm</span><span>24 km/h Breezy</span><span>40 km/h Windy</span><span>65 km/h Strong</span>";
+        const windGuide = getWindFeelGuide(d.maxWindKmh);
+        el.windFeelBox.innerHTML = `<strong>${formatWind(d.maxWindKmh)} — ${windGuide.label}:</strong> ${escapeHtml(windGuide.desc)}`;
+        el.windTooltip.innerHTML = `
+          <div class="info-tooltip-title">
+            <span>What Max Wind Speed Does</span>
+          </div>
+          <p>This sets your limit for <strong>sustained wind</strong> (steady wind speed, separate from brief gusts).</p>
+          <p>In cool weather, wind pulls heat away faster (already included in <strong>Feels Like</strong>). Even on warm days, higher wind blows hair, hats, patio items, and makes walking or biking less pleasant.</p>
+          <div class="info-tooltip-example">
+            <strong>How CCW scores it:</strong> At or below <strong>${formatWind(d.maxWindKmh)}</strong> = OK · up to <strong>${windWarnCap}</strong> (+${windBuffer}) = A bit breezy (borderline) · above <strong>${windWarnCap}</strong> = Too windy.
+          </div>
+        `;
 
         el.rainSeg.querySelectorAll(".seg-btn").forEach((btn) => {
           btn.classList.toggle("active", btn.dataset.value === d.rainTolerance);
@@ -4772,6 +5102,7 @@
       }
 
       function openProfileModal() {
+        closeAllProfileTooltips();
         state.draftProfile = { ...state.profile };
         syncDraftToModal();
         el.profileModal.classList.add("open");
@@ -4779,19 +5110,39 @@
       }
 
       function closeProfileModal() {
+        closeAllProfileTooltips();
         el.profileModal.classList.remove("open");
         document.body.classList.remove("modal-open");
         state.draftProfile = null;
       }
 
+      el.profileModal.addEventListener("click", (e) => {
+        if (e.target === el.profileModal) {
+          closeProfileModal();
+          return;
+        }
+        const tipBtn = e.target.closest(".info-tip-btn");
+        if (tipBtn) {
+          const targetId = tipBtn.dataset.tooltip;
+          const tipEl = targetId ? document.getElementById(targetId) : null;
+          if (!tipEl) return;
+          const willOpen = !tipEl.classList.contains("open");
+          closeAllProfileTooltips();
+          if (willOpen) {
+            tipEl.classList.add("open");
+            tipBtn.setAttribute("aria-expanded", "true");
+          }
+          return;
+        }
+        if (!e.target.closest(".info-tooltip") && !e.target.closest('input[type="range"]')) {
+          closeAllProfileTooltips();
+        }
+      });
+
       el.openProfileBtn.addEventListener("click", openProfileModal);
       el.comfortEditBtn.addEventListener("click", openProfileModal);
       el.closeProfileBtn.addEventListener("click", closeProfileModal);
       el.cancelProfileBtn.addEventListener("click", closeProfileModal);
-
-      el.profileModal.addEventListener("click", (e) => {
-        if (e.target === el.profileModal) closeProfileModal();
-      });
 
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && el.profileModal.classList.contains("open")) {
