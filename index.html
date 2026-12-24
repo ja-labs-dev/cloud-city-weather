@@ -664,6 +664,133 @@
       gap: 12px;
     }
 
+    /* Weather Summary Card (Text Forecast) */
+    .summary-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.9), rgba(248, 246, 251, 0.8));
+      border: 1px solid rgba(118, 110, 134, 0.19);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .summary-card .section-header {
+      margin-bottom: 0;
+    }
+
+    .summary-lead {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-primary);
+    }
+
+    .summary-horizons {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .summary-horizon-row {
+      display: grid;
+      grid-template-columns: 88px 1fr;
+      align-items: start;
+      gap: 10px;
+      padding: 9px 11px;
+      border-radius: 13px;
+      background: rgba(244, 247, 252, 0.82);
+      border: 1px solid var(--card-border-soft);
+    }
+
+    .summary-horizon-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .summary-horizon-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--bespin-pink);
+      letter-spacing: 0.01em;
+      line-height: 1.2;
+    }
+
+    .summary-horizon-time {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .summary-horizon-text {
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text-secondary);
+    }
+
+    .summary-notes {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--card-border-soft);
+    }
+
+    .summary-notes-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .summary-notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .summary-note-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 11px;
+      font-size: 12.5px;
+      line-height: 1.35;
+      border: 1px solid transparent;
+    }
+
+    .summary-note-item.bad {
+      background: var(--bad-bg);
+      border-color: var(--bad-border);
+      color: var(--bad-text);
+    }
+
+    .summary-note-item.warn {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .summary-note-item.info {
+      background: rgba(50, 116, 181, 0.08);
+      border-color: rgba(50, 116, 181, 0.2);
+      color: var(--text-secondary);
+    }
+
+    .summary-note-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .summary-note-item.bad .summary-note-dot { background: var(--bad-dot); }
+    .summary-note-item.warn .summary-note-dot { background: var(--warn-dot); }
+    .summary-note-item.info .summary-note-dot { background: var(--rain); }
+
     /* Comfort Check Card */
     .comfort-card {
       background: linear-gradient(155deg, rgba(255, 255, 255, 0.88), rgba(248, 245, 249, 0.78));
@@ -1393,28 +1520,73 @@
       flex-direction: column;
     }
 
-    .day-row {
-      display: grid;
-      grid-template-columns: 62px 50px 36px 1fr 36px;
-      align-items: center;
-      gap: 8px;
-      padding: 11px 0;
+    .day-item {
       border-bottom: 1px solid var(--card-border-soft);
     }
 
-    .day-row:last-child {
+    .day-item:last-child {
       border-bottom: none;
-      padding-bottom: 2px;
     }
 
-    .day-row:first-child {
-      padding-top: 2px;
+    .day-row {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      text-align: left;
+      display: grid;
+      grid-template-columns: 78px 46px 34px 1fr 34px 18px;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 6px;
+      margin: 0 -6px;
+      width: calc(100% + 12px);
+      border-radius: 13px;
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .day-row:hover {
+      background: rgba(199, 100, 128, 0.07);
+    }
+
+    .day-row:focus-visible {
+      outline: 2px solid rgba(199, 100, 128, 0.6);
+      outline-offset: -2px;
+    }
+
+    .day-item.selected .day-row {
+      background: linear-gradient(135deg, rgba(212, 111, 140, 0.12), rgba(207, 152, 100, 0.1));
+    }
+
+    .day-item:first-child .day-row {
+      padding-top: 6px;
+    }
+
+    .day-item:last-child:not(.selected) .day-row {
+      padding-bottom: 6px;
+    }
+
+    .day-label-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
     }
 
     .day-name {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .day-date {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--text-muted);
+      line-height: 1.2;
+      white-space: nowrap;
     }
 
     .day-icon-col {
@@ -1438,17 +1610,32 @@
     }
 
     .day-low {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 500;
       color: var(--text-secondary);
       text-align: right;
     }
 
     .day-high {
-      font-size: 15px;
+      font-size: 14.5px;
       font-weight: 600;
       color: var(--text-primary);
       text-align: left;
+    }
+
+    .day-chevron {
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .day-item.selected .day-chevron {
+      transform: rotate(180deg);
+      color: var(--bespin-pink);
     }
 
     .range-track {
@@ -1467,6 +1654,220 @@
       /* Bespin cloud-mist to blush & warm sandstone gradient */
       background: linear-gradient(90deg, #8aa7c8 0%, #d47b94 54%, #d99b62 100%);
       min-width: 8px;
+    }
+
+    /* Expanded Selected Day Hour-by-Hour Panel */
+    .day-detail {
+      margin: 4px 0 12px;
+      padding: 12px;
+      border-radius: 16px;
+      background: rgba(244, 247, 252, 0.86);
+      border: 1px solid rgba(199, 100, 128, 0.22);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .day-detail-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .day-detail-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .day-detail-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .day-view-toggle {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--card-border);
+      background: rgba(255, 255, 255, 0.78);
+      flex-shrink: 0;
+    }
+
+    .day-view-btn {
+      border: none;
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      cursor: pointer;
+      transition: background-color 0.16s, color 0.16s;
+    }
+
+    .day-view-btn.active {
+      background: linear-gradient(135deg, rgba(226, 152, 174, 0.28), rgba(224, 186, 146, 0.28));
+      color: var(--text-primary);
+    }
+
+    .day-stats-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .day-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 8px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--card-border-soft);
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .day-stat-pill strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .day-hourly-list {
+      max-height: 310px;
+      overflow-y: auto;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--card-border-soft);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(154, 134, 152, 0.42) rgba(43, 36, 51, 0.05);
+    }
+
+    .day-hourly-list::-webkit-scrollbar {
+      width: 5px;
+    }
+
+    .day-hourly-list::-webkit-scrollbar-thumb {
+      background: rgba(154, 134, 152, 0.45);
+      border-radius: 99px;
+    }
+
+    .day-hour-row {
+      display: grid;
+      grid-template-columns: 52px 34px 1fr auto auto;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--card-border-soft);
+    }
+
+    .day-hour-row:last-child {
+      border-bottom: none;
+    }
+
+    .day-hour-row.is-now {
+      background: rgba(199, 100, 128, 0.1);
+    }
+
+    .day-hour-time {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+    }
+
+    .day-hour-row.is-now .day-hour-time {
+      color: var(--bespin-pink);
+    }
+
+    .day-hour-icon-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .day-hour-icon {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+    }
+
+    .day-hour-cond {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .day-hour-label {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .day-hour-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .day-hour-precip {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--rain);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .day-hour-precip.dry {
+      color: var(--text-muted);
+      font-weight: 500;
+      opacity: 0.65;
+    }
+
+    .day-hour-metrics {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 48px;
+    }
+
+    .day-hour-temp {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.15;
+    }
+
+    .day-hour-wind {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      line-height: 1.15;
+    }
+
+    .day-hourly-unavailable {
+      padding: 14px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px dashed var(--card-border);
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--text-muted);
     }
 
     /* Profile Modal / Bottom Sheet */
@@ -1816,8 +2217,17 @@
         font-size: 18.5px;
       }
       .day-row {
-        grid-template-columns: 54px 44px 32px 1fr 32px;
+        grid-template-columns: 70px 40px 30px 1fr 30px 16px;
+        gap: 5px;
+      }
+      .summary-horizon-row {
+        grid-template-columns: 78px 1fr;
+        gap: 8px;
+      }
+      .day-hour-row {
+        grid-template-columns: 46px 32px 1fr auto auto;
         gap: 6px;
+        padding: 8px 8px;
       }
     }
   </style>
@@ -1918,6 +2328,7 @@
         <div class="skel" style="width:170px;height:74px;margin-top:4px;"></div>
         <div class="skel" style="width:140px;height:20px;"></div>
       </div>
+      <div class="skel" style="height:210px;border-radius:22px;"></div>
       <div class="skel" style="height:132px;border-radius:22px;"></div>
       <div class="metrics-grid">
         <div class="skel" style="height:90px;"></div>
@@ -1953,6 +2364,25 @@
           <span>H: --°</span>
           <span>L: --°</span>
         </div>
+      </section>
+
+      <!-- Plain-Text Weather Summary (Now + Next 4h / 8h / 12h + Important Info) -->
+      <section id="summaryCard" class="card summary-card" aria-label="Weather summary">
+        <div class="section-header">
+          <span class="section-title">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+              <polyline points="14 2 14 8 20 8"></polyline>
+              <line x1="8" y1="13" x2="16" y2="13"></line>
+              <line x1="8" y1="17" x2="13" y2="17"></line>
+            </svg>
+            Weather Summary
+          </span>
+          <span id="summarySpanNote" class="section-note">Now &amp; Next 12h</span>
+        </div>
+        <p id="summaryLead" class="summary-lead">—</p>
+        <div id="summaryHorizons" class="summary-horizons" aria-label="Next 4, 8, and 12 hour forecast"></div>
+        <div id="summaryNotes" class="summary-notes" aria-label="Important weather information"></div>
       </section>
 
       <!-- Personalized Comfort Verdict Card -->
@@ -2174,6 +2604,7 @@
             </svg>
             7-Day Forecast
           </span>
+          <span class="section-note">Tap a day for hourly</span>
         </div>
         <div id="dailyList" class="daily-list"></div>
       </section>
@@ -2346,6 +2777,8 @@
         location: loadSavedLocation(),
         profile: loadProfile(),
         series: loadChartSeries(),
+        selectedDayIndex: null,
+        dayDetailView: "list",
         draftProfile: null,
         weather: null,
         suggestions: [],
@@ -2391,6 +2824,11 @@
         heroTemp: document.getElementById("heroTemp"),
         heroCondition: document.getElementById("heroCondition"),
         heroHiLo: document.getElementById("heroHiLo"),
+        summaryCard: document.getElementById("summaryCard"),
+        summarySpanNote: document.getElementById("summarySpanNote"),
+        summaryLead: document.getElementById("summaryLead"),
+        summaryHorizons: document.getElementById("summaryHorizons"),
+        summaryNotes: document.getElementById("summaryNotes"),
         comfortCard: document.getElementById("comfortCard"),
         comfortKicker: document.getElementById("comfortKicker"),
         comfortHeadline: document.getElementById("comfortHeadline"),
@@ -2563,6 +3001,46 @@
           return Math.round(kmh * 0.621371) + " mph";
         }
         return Math.round(kmh) + " km/h";
+      }
+
+      function formatPrecipAmount(mm) {
+        if (mm == null || Number.isNaN(mm) || mm <= 0) return "";
+        if (state.unit === "F") {
+          const inches = mm / 25.4;
+          if (inches < 0.05) return "< 0.05 in";
+          return (inches >= 1 ? inches.toFixed(1) : inches.toFixed(2).replace(/0$/, "")) + " in";
+        }
+        if (mm < 0.5) return "< 0.5 mm";
+        return (mm < 10 ? mm.toFixed(1) : Math.round(mm)) + " mm";
+      }
+
+      function formatSnowAmount(cm) {
+        if (cm == null || Number.isNaN(cm) || cm <= 0) return "";
+        if (state.unit === "F") {
+          const inches = cm / 2.54;
+          if (inches < 0.2) return "< 0.2 in";
+          return inches.toFixed(1) + " in";
+        }
+        if (cm < 0.5) return "< 0.5 cm";
+        return (cm < 10 ? cm.toFixed(1) : Math.round(cm)) + " cm";
+      }
+
+      function formatVisibility(meters) {
+        if (meters == null || Number.isNaN(meters)) return "";
+        if (state.unit === "F") {
+          const mi = meters / 1609.344;
+          return mi < 0.2 ? "< 0.2 mi" : mi.toFixed(1) + " mi";
+        }
+        const km = meters / 1000;
+        return km < 0.3 ? "< 0.3 km" : km.toFixed(1) + " km";
+      }
+
+      function uvCategory(uv) {
+        if (uv >= 11) return "Extreme";
+        if (uv >= 8) return "Very High";
+        if (uv >= 6) return "High";
+        if (uv >= 3) return "Moderate";
+        return "Low";
       }
 
       function compassDirection(deg) {
@@ -2897,11 +3375,38 @@
         return `${h12}:${minute} ${period}`;
       }
 
+      function parseLocalDate(dateStr) {
+        const [y, m, d] = dateStr.split("-").map(Number);
+        return new Date(y, m - 1, d);
+      }
+
       function formatDayName(dateStr, index) {
         if (index === 0) return "Today";
-        const [y, m, d] = dateStr.split("-").map(Number);
-        const dt = new Date(y, m - 1, d);
-        return dt.toLocaleDateString("en-US", { weekday: "short" });
+        return parseLocalDate(dateStr).toLocaleDateString("en-US", { weekday: "short" });
+      }
+
+      function formatDayDate(dateStr, index) {
+        const dt = parseLocalDate(dateStr);
+        if (index === 0) {
+          return dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+        }
+        return dt.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+      }
+
+      function formatFullDayTitle(dateStr, index) {
+        const dt = parseLocalDate(dateStr);
+        if (index === 0) {
+          return `Today · ${dt.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}`;
+        }
+        return dt.toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+      }
+
+      function isoToMinutes(isoStr) {
+        if (!isoStr || isoStr.length < 16) return NaN;
+        const [datePart, timePart] = isoStr.split("T");
+        const [y, m, d] = datePart.split("-").map(Number);
+        const [hh, mm] = timePart.split(":").map(Number);
+        return Math.floor(Date.UTC(y, m - 1, d, hh, mm) / 60000);
       }
 
       function escapeHtml(str) {
@@ -2991,139 +3496,99 @@
         return `Best window: <strong>${startLabel} – ${endLabel}</strong>`;
       }
 
-      // Render weather + comfort evaluation
-      function renderWeather() {
-        const data = state.weather;
-        const loc = state.location;
-        if (!data || !loc) return;
-
+      // Shared hourly data node builder (used by 24h chart, 12h text summary, and daily hourly drilldown)
+      function buildHourlyNode(data, idx, { isNow = false, profile = state.profile } = {}) {
         const cur = data.current;
         const hourly = data.hourly;
-        const daily = data.daily;
-        const profile = state.profile;
+        const iso = isNow && cur.time ? cur.time : hourly.time[idx];
+        const hTime = isNow ? "Now" : formatHourLabel(hourly.time[idx]);
+        const hTemp = isNow ? cur.temperature_2m : hourly.temperature_2m[idx];
+        const hApparent = isNow
+          ? cur.apparent_temperature
+          : (hourly.apparent_temperature?.[idx] ?? hourly.temperature_2m[idx]);
+        const hHumidity = isNow
+          ? cur.relative_humidity_2m
+          : (hourly.relative_humidity_2m?.[idx] ?? 0);
+        const hDewPoint = hourly.dew_point_2m?.[idx] ?? null;
+        const hWind = isNow
+          ? cur.wind_speed_10m
+          : (hourly.wind_speed_10m?.[idx] ?? 0);
+        const hWindDir = isNow
+          ? cur.wind_direction_10m
+          : (hourly.wind_direction_10m?.[idx] ?? null);
+        const hGusts = isNow
+          ? (cur.wind_gusts_10m ?? hourly.wind_gusts_10m?.[idx] ?? hWind)
+          : (hourly.wind_gusts_10m?.[idx] ?? hWind);
+        const hCode = isNow ? cur.weather_code : hourly.weather_code[idx];
+        const hDay = isNow ? cur.is_day : hourly.is_day[idx];
+        const hPop = hourly.precipitation_probability?.[idx] ?? 0;
+        const hPrecip = isNow
+          ? (cur.precipitation ?? hourly.precipitation?.[idx] ?? 0)
+          : (hourly.precipitation?.[idx] ?? 0);
+        const hRain = hourly.rain?.[idx] ?? 0;
+        const hShowers = hourly.showers?.[idx] ?? 0;
+        const hSnowfall = hourly.snowfall?.[idx] ?? 0;
+        const hVisibility = hourly.visibility?.[idx] ?? null;
+        const hUv = hourly.uv_index?.[idx] ?? null;
+        const hInfo = getWeatherInfo(hCode, hDay);
 
-        const info = getWeatherInfo(cur.weather_code, cur.is_day);
-        document.body.setAttribute("data-theme", info.theme);
-
-        // Hero
-        el.locationName.textContent = loc.name;
-        const timeText = cur.time ? `Updated ${formatClockTime(cur.time)}` : "";
-        el.locationMeta.textContent = [loc.subtitle, timeText].filter(Boolean).join(" • ");
-
-        el.heroIcon.innerHTML = getWeatherSvg(info.icon);
-        el.heroTemp.textContent = formatTemp(cur.temperature_2m);
-        el.heroCondition.textContent = info.label;
-
-        const todayHigh = daily.temperature_2m_max?.[0];
-        const todayLow = daily.temperature_2m_min?.[0];
-        el.heroHiLo.innerHTML = `<span>H: ${formatTemp(todayHigh)}</span><span>L: ${formatTemp(todayLow)}</span>`;
-
-        // Key metrics
-        el.feelsLikeVal.textContent = formatTemp(cur.apparent_temperature);
-        el.feelsLikeSub.textContent = feelsLikeDescription(cur.temperature_2m, cur.apparent_temperature);
-
-        el.humidityVal.textContent = `${Math.round(cur.relative_humidity_2m)}%`;
-        el.humiditySub.textContent = humidityDescription(cur.relative_humidity_2m);
-
-        el.windVal.textContent = formatWind(cur.wind_speed_10m);
-        const dir = compassDirection(cur.wind_direction_10m);
-        el.windSub.textContent = `${windDescription(cur.wind_speed_10m)}${dir ? " · " + dir : ""}`;
-
-        // Sun Strip (next upcoming sunrise & sunset, or today's)
-        const sunrises = Array.isArray(daily.sunrise) ? daily.sunrise : [];
-        const sunsets = Array.isArray(daily.sunset) ? daily.sunset : [];
-        const nextSunrise = sunrises.find((t) => t >= cur.time) || sunrises[0];
-        const nextSunset = sunsets.find((t) => t >= cur.time) || sunsets[0];
-        el.sunriseTime.textContent = nextSunrise ? formatClockTime(nextSunrise) : "—";
-        el.sunsetTime.textContent = nextSunset ? formatClockTime(nextSunset) : "—";
-
-        // 24-Hour slice + comfort evaluation + inline Sunrise/Sunset events
-        const currentHourKey = cur.time ? cur.time.slice(0, 13) + ":00" : "";
-        let startIdx = hourly.time.indexOf(currentHourKey);
-        if (startIdx === -1) {
-          startIdx = hourly.time.findIndex((t) => t >= cur.time);
-          if (startIdx === -1) startIdx = 0;
+        // Determine precip type (rain / snow / mix) + hail/ice risk
+        const hasHailRisk = [95, 96, 99, 56, 57, 66, 67].includes(hCode);
+        const isSnowCode = [71, 73, 75, 77, 85, 86].includes(hCode);
+        const isMixCode = [56, 57, 66, 67].includes(hCode);
+        const isLiquidCode = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(hCode);
+        let precipKind = "rain";
+        if (isMixCode || (hSnowfall > 0 && (hRain + hShowers) > 0)) {
+          precipKind = "mix";
+        } else if (isSnowCode || (hSnowfall > 0 && (hRain + hShowers) === 0) || (!isLiquidCode && hTemp <= 0.5)) {
+          precipKind = "snow";
         }
-        const hoursCount = Math.min(24, hourly.time.length - startIdx);
-        const hourEvaluations = [];
-        const hourNodes = [];
 
-        for (let i = 0; i < hoursCount; i++) {
-          const idx = startIdx + i;
-          const isNow = i === 0;
-          const iso = isNow && cur.time ? cur.time : hourly.time[idx];
-          const hTime = isNow ? "Now" : formatHourLabel(hourly.time[idx]);
-          const hTemp = isNow ? cur.temperature_2m : hourly.temperature_2m[idx];
-          const hApparent = isNow
-            ? cur.apparent_temperature
-            : (hourly.apparent_temperature?.[idx] ?? hourly.temperature_2m[idx]);
-          const hHumidity = isNow
-            ? cur.relative_humidity_2m
-            : (hourly.relative_humidity_2m?.[idx] ?? 0);
-          const hWind = isNow
-            ? cur.wind_speed_10m
-            : hourly.wind_speed_10m?.[idx];
-          const hCode = isNow ? cur.weather_code : hourly.weather_code[idx];
-          const hDay = isNow ? cur.is_day : hourly.is_day[idx];
-          const hPop = hourly.precipitation_probability?.[idx] ?? 0;
-          const hRain = hourly.rain?.[idx] ?? 0;
-          const hShowers = hourly.showers?.[idx] ?? 0;
-          const hSnowfall = hourly.snowfall?.[idx] ?? 0;
-          const hInfo = getWeatherInfo(hCode, hDay);
-
-          // Determine precip type (rain / snow / mix) + hail/ice risk
-          const hasHailRisk = [95, 96, 99, 56, 57, 66, 67].includes(hCode);
-          const isSnowCode = [71, 73, 75, 77, 85, 86].includes(hCode);
-          const isMixCode = [56, 57, 66, 67].includes(hCode);
-          const isLiquidCode = [51, 53, 55, 61, 63, 65, 80, 81, 82, 95, 96, 99].includes(hCode);
-          let precipKind = "rain";
-          if (isMixCode || (hSnowfall > 0 && (hRain + hShowers) > 0)) {
-            precipKind = "mix";
-          } else if (isSnowCode || (hSnowfall > 0 && (hRain + hShowers) === 0) || (!isLiquidCode && hTemp <= 0.5)) {
-            precipKind = "snow";
-          }
-
-          const hEval = evaluateComfort(
-            {
-              apparentC: hApparent,
-              humidity: hHumidity,
-              windKmh: hWind,
-              code: hCode,
-              isDay: hDay,
-              pop: hPop
-            },
-            profile
-          );
-          hourEvaluations.push({ label: hTime, level: hEval.level });
-          hourNodes.push({
-            type: "hour",
-            isNow,
-            iso,
-            hourIso: hourly.time[idx],
-            label: hTime,
-            clockLabel: isNow && cur.time ? formatClockTime(cur.time) : "",
-            temp: hTemp,
-            feels: hApparent,
-            pop: hPop,
+        const hEval = evaluateComfort(
+          {
+            apparentC: hApparent,
+            humidity: hHumidity,
+            windKmh: hWind,
             code: hCode,
-            precipKind,
-            hasHailRisk,
-            humidity: Math.round(hHumidity),
-            icon: hInfo.icon,
-            eval: hEval
-          });
-        }
+            isDay: hDay,
+            pop: hPop
+          },
+          profile
+        );
 
-        // Convert Open-Meteo local ISO timestamp (YYYY-MM-DDTHH:MM) to comparable minutes
-        function isoToMinutes(isoStr) {
-          if (!isoStr || isoStr.length < 16) return NaN;
-          const [datePart, timePart] = isoStr.split("T");
-          const [y, m, d] = datePart.split("-").map(Number);
-          const [hh, mm] = timePart.split(":").map(Number);
-          return Math.floor(Date.UTC(y, m - 1, d, hh, mm) / 60000);
-        }
+        return {
+          type: "hour",
+          isNow,
+          iso,
+          hourIso: hourly.time[idx],
+          label: hTime,
+          clockLabel: isNow && cur.time ? formatClockTime(cur.time) : "",
+          temp: hTemp,
+          feels: hApparent,
+          humidity: Math.round(hHumidity),
+          dewPoint: hDewPoint,
+          wind: hWind,
+          windDir: hWindDir,
+          gusts: hGusts,
+          pop: hPop,
+          precip: hPrecip,
+          rain: hRain,
+          showers: hShowers,
+          snowfall: hSnowfall,
+          visibility: hVisibility,
+          uv: hUv,
+          code: hCode,
+          isDay: hDay,
+          precipKind,
+          hasHailRisk,
+          info: hInfo,
+          icon: hInfo.icon,
+          eval: hEval
+        };
+      }
 
-        // Build Unified Icon Strip + SVG Graphic (continuous 24h columns + subtle fractional sun markers)
+      // Reusable SVG Hourly Graphic builder (used by 24-Hour Forecast & Selected Day Graph)
+      function buildHourlyChartMarkup(hourNodes, sunMarkers, series, idSuffix = "main", ariaLabel = "Hourly trend chart") {
         const COL_W = 68;
         const CHART_H = 244;
         const PAD_T = 38;
@@ -3131,30 +3596,9 @@
         const PLOT_H = PLOT_BOT - PAD_T;
         const AXIS_Y = 196;
         const totalW = hourNodes.length * COL_W;
-        const s = state.series;
+        const s = series;
+        const gradId = `ccwNowGrad-${idSuffix}`;
 
-        // Compute subtle fractional X-positions for Sunrise & Sunset within the 24h grid
-        const baseMin = hourNodes.length ? isoToMinutes(hourNodes[0].hourIso) : NaN;
-        const maxMinSpan = (hourNodes.length - 1) * 60;
-        const nowCompareIso = cur.time || (hourNodes[0]?.hourIso ?? "");
-        const sunMarkers = [];
-
-        const pushSunMarker = (isoStr, type) => {
-          if (!isoStr || isoStr <= nowCompareIso || Number.isNaN(baseMin)) return;
-          const diffMin = isoToMinutes(isoStr) - baseMin;
-          if (diffMin >= 0 && diffMin <= maxMinSpan) {
-            const x = (diffMin / 60) * COL_W + COL_W / 2;
-            sunMarkers.push({
-              type,
-              x: Math.max(36, Math.min(totalW - 36, x)),
-              clockLabel: formatClockTime(isoStr)
-            });
-          }
-        };
-        sunrises.slice(0, 3).forEach((t) => pushSunMarker(t, "sunrise"));
-        sunsets.slice(0, 3).forEach((t) => pushSunMarker(t, "sunset"));
-
-        // Compact top weather-icon + comfort strip aligned 1:1 with all 24 hourly columns
         let iconsHtml = "";
         hourNodes.forEach((node) => {
           iconsHtml += `
@@ -3171,7 +3615,6 @@
           x: colIdx * COL_W + COL_W / 2
         }));
 
-        // Shared temperature scale for Temp & Feels Like
         const tempValues = [];
         indexedHours.forEach(({ node }) => {
           if (s.temp) tempValues.push(node.temp);
@@ -3181,7 +3624,6 @@
         const tMax = tempValues.length ? Math.max(...tempValues) : 1;
         const tSpan = Math.max(tMax - tMin, 2);
 
-        // Leave generous vertical margins inside plot so dot labels stay clean
         const yTemp = (val) => PAD_T + 8 + ((tMax - val) / tSpan) * (PLOT_H - 34);
         const yPct = (pct) => PAD_T + 4 + ((100 - Math.max(0, Math.min(100, pct))) / 100) * (PLOT_H - 10);
 
@@ -3200,20 +3642,18 @@
 
         let svgParts = [
           `<defs>
-            <linearGradient id="ccwNowGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
               <stop offset="0%" stop-color="#D46F8C"/>
               <stop offset="100%" stop-color="#CF9864"/>
             </linearGradient>
           </defs>`
         ];
 
-        // Subtle horizontal guide lines
         [0.25, 0.5, 0.75].forEach((frac) => {
           const gy = (PAD_T + PLOT_H * frac).toFixed(1);
           svgParts.push(`<line x1="0" y1="${gy}" x2="${totalW}" y2="${gy}" stroke="rgba(68,58,82,0.08)" stroke-width="1"/>`);
         });
 
-        // Vertical highlight for NOW column
         indexedHours.forEach(({ node, colIdx, x }) => {
           if (!node.isNow) return;
           const left = colIdx * COL_W;
@@ -3226,7 +3666,6 @@
           );
         });
 
-        // Subtle fractional Sunrise & Sunset dashed markers (between hours, non-intrusive)
         sunMarkers.forEach((m) => {
           const isRise = m.type === "sunrise";
           const color = isRise ? "#B47318" : "#BA5050";
@@ -3245,7 +3684,6 @@
           );
         });
 
-        // 1. Precipitation Bars + Top Line
         if (s.precip) {
           const baseY = PLOT_BOT;
           const precipPts = indexedHours.map(({ node, x }) => ({ x, y: yPct(node.pop), isNow: node.isNow, val: node.pop }));
@@ -3267,7 +3705,6 @@
           });
         }
 
-        // 2. Humidity Line
         if (s.humidity) {
           const humPts = indexedHours.map(({ node, x }) => ({ x, y: yPct(node.humidity), isNow: node.isNow }));
           svgParts.push(`<path d="${buildLinePath(humPts)}" fill="none" stroke="#2B8A64" stroke-width="1.9" stroke-dasharray="2.5 3.5" opacity="0.92"/>`);
@@ -3280,7 +3717,6 @@
           });
         }
 
-        // 3. Feels Like Line (Bespin Rose Pink Dashed)
         if (s.feels) {
           const feelsPts = indexedHours.map(({ node, x }) => ({ x, y: yTemp(node.feels), isNow: node.isNow }));
           svgParts.push(`<path d="${buildLinePath(feelsPts)}" fill="none" stroke="#C75A78" stroke-width="2.2" stroke-dasharray="5 3.5"/>`);
@@ -3293,7 +3729,6 @@
           });
         }
 
-        // 4. Temperature Line (Deep Bespin Slate Solid — top layer)
         if (s.temp) {
           const tempPts = indexedHours.map(({ node, x }) => ({ x, y: yTemp(node.temp), isNow: node.isNow }));
           svgParts.push(`<path d="${buildLinePath(tempPts)}" fill="none" stroke="#3B2E3E" stroke-width="2.5" stroke-linecap="round"/>`);
@@ -3309,7 +3744,6 @@
           });
         }
 
-        // 5. Value Labels Directly On Each Dot (with per-column anti-overlap spacing)
         const MIN_LABEL_GAP = 14.5;
         const LABEL_MIN_Y = 27;
         const LABEL_MAX_Y = PLOT_BOT - 3;
@@ -3320,11 +3754,7 @@
           const feelsY = yTemp(node.feels);
 
           if (s.temp) {
-            labels.push({
-              cls: "temp",
-              text: formatTemp(node.temp),
-              labelY: tempY - 10
-            });
+            labels.push({ cls: "temp", text: formatTemp(node.temp), labelY: tempY - 10 });
           }
           if (s.feels) {
             const putBelow = s.temp && feelsY >= tempY;
@@ -3335,15 +3765,9 @@
             });
           }
           if (s.humidity) {
-            const humY = yPct(node.humidity);
-            labels.push({
-              cls: "humidity",
-              text: `${node.humidity}%`,
-              labelY: humY - 10
-            });
+            labels.push({ cls: "humidity", text: `${node.humidity}%`, labelY: yPct(node.humidity) - 10 });
           }
           if (s.precip) {
-            const popY = yPct(node.pop);
             labels.push({
               cls: "precip",
               text: `${node.pop}%`,
@@ -3351,13 +3775,12 @@
               precipKind: node.precipKind,
               hasHailRisk: node.hasHailRisk,
               code: node.code,
-              labelY: popY - 10
+              labelY: yPct(node.pop) - 10
             });
           }
 
           labels.sort((a, b) => a.labelY - b.labelY);
 
-          // Relax vertical spacing so labels never overlap in the same column
           for (let pass = 0; pass < 4; pass++) {
             for (let i = 1; i < labels.length; i++) {
               const gap = labels[i].labelY - labels[i - 1].labelY;
@@ -3377,7 +3800,6 @@
             }
           }
 
-          // Final clamp top-down in case all 4 are tightly packed
           for (let i = 0; i < labels.length; i++) {
             labels[i].labelY = Math.max(LABEL_MIN_Y, Math.min(LABEL_MAX_Y, labels[i].labelY));
             if (i > 0 && labels[i].labelY - labels[i - 1].labelY < MIN_LABEL_GAP - 1) {
@@ -3397,7 +3819,6 @@
               return;
             }
 
-            // Render centered [rain/snow icon] [percentage] [optional red hail/ice dot]
             const textW = l.text.length <= 2 ? 15 : l.text.length === 3 ? 21 : 27;
             const iconW = 8;
             const gap = 3;
@@ -3456,13 +3877,12 @@
           });
         });
 
-        // 6. On-Graph Time Axis (bottom of SVG chart)
         svgParts.push(`<line x1="0" y1="${AXIS_Y}" x2="${totalW}" y2="${AXIS_Y}" stroke="rgba(68,58,82,0.14)" stroke-width="1"/>`);
 
         indexedHours.forEach(({ node, x }) => {
           if (node.isNow) {
             svgParts.push(
-              `<rect x="${x - 21}" y="${AXIS_Y + 7}" width="42" height="16" rx="8" fill="url(#ccwNowGrad)"/>`,
+              `<rect x="${x - 21}" y="${AXIS_Y + 7}" width="42" height="16" rx="8" fill="url(#${gradId})"/>`,
               `<text x="${x}" y="${AXIS_Y + 18.5}" text-anchor="middle" font-size="9.5" font-weight="800" letter-spacing="0.06em" fill="#FFFFFF">NOW</text>`,
               `<text x="${x}" y="${AXIS_Y + 37}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2B2433">${node.clockLabel}</text>`
             );
@@ -3475,21 +3895,807 @@
         });
 
         const anyActive = s.temp || s.feels || s.precip || s.humidity;
-        const prevScroll = el.hourlyList.scrollLeft;
-
-        el.hourlyList.innerHTML = `
+        return `
           <div class="hourly-canvas" style="width:${totalW}px;">
             <div class="hourly-icons-row">${iconsHtml}</div>
             <div class="hourly-chart-wrap" style="width:${totalW}px;">
-              <svg class="hourly-chart-svg" width="${totalW}" height="${CHART_H}" viewBox="0 0 ${totalW} ${CHART_H}" aria-label="24-hour trend chart">
+              <svg class="hourly-chart-svg" width="${totalW}" height="${CHART_H}" viewBox="0 0 ${totalW} ${CHART_H}" aria-label="${escapeHtml(ariaLabel)}">
                 ${svgParts.join("")}
               </svg>
               ${anyActive ? "" : `<div class="chart-empty-hint">Tap a metric above to show its line</div>`}
             </div>
           </div>
         `;
+      }
+
+      // Natural-language condition helper for text summaries
+      function conditionPhrase(code) {
+        const phrases = {
+          0: "clear skies",
+          1: "mostly clear skies",
+          2: "partly cloudy skies",
+          3: "overcast skies",
+          45: "fog and mist",
+          48: "freezing fog",
+          51: "light drizzle",
+          53: "drizzle",
+          55: "heavy drizzle",
+          56: "light freezing drizzle",
+          57: "freezing drizzle",
+          61: "light rain",
+          63: "rain",
+          65: "heavy rain",
+          66: "freezing rain",
+          67: "heavy freezing rain",
+          71: "light snow",
+          73: "snow",
+          75: "heavy snow",
+          77: "snow grains",
+          80: "light showers",
+          81: "rain showers",
+          82: "heavy showers",
+          85: "snow showers",
+          86: "heavy snow showers",
+          95: "thunderstorms",
+          96: "thunderstorms with hail",
+          99: "severe thunderstorms with hail"
+        };
+        return phrases[code] || "cloudy skies";
+      }
+
+      function weatherSeverityRank(code) {
+        if ([99, 96, 95].includes(code)) return 9;
+        if ([67, 66, 57, 56].includes(code)) return 8;
+        if ([75, 86, 65, 82].includes(code)) return 7;
+        if ([73, 85, 71, 77].includes(code)) return 6;
+        if ([63, 81, 61, 80].includes(code)) return 5;
+        if ([55, 53, 51].includes(code)) return 4;
+        if ([48, 45].includes(code)) return 3;
+        if (code === 3) return 2;
+        if (code === 2) return 1;
+        return 0;
+      }
+
+      function dominantCode(nodes) {
+        if (!nodes.length) return 3;
+        let maxRank = -1;
+        let topCode = nodes[0].code;
+        const counts = new Map();
+
+        nodes.forEach((n) => {
+          const rank = weatherSeverityRank(n.code);
+          counts.set(n.code, (counts.get(n.code) || 0) + 1);
+          if (rank > maxRank) {
+            maxRank = rank;
+            topCode = n.code;
+          }
+        });
+
+        // If any active weather (fog/precip/storm) occurs, highlight the most significant one
+        if (maxRank >= 3) return topCode;
+
+        // Otherwise choose the most frequent sky cover code
+        let bestCode = nodes[0].code;
+        let bestCount = -1;
+        counts.forEach((cnt, code) => {
+          if (cnt > bestCount) {
+            bestCount = cnt;
+            bestCode = code;
+          }
+        });
+        return bestCode;
+      }
+
+      function describeHorizonBlock(nodes, refTempC) {
+        if (!nodes.length) return "Forecast data unavailable.";
+
+        const domCode = dominantCode(nodes);
+        const domRank = weatherSeverityRank(domCode);
+        const startTemp = refTempC != null ? refTempC : nodes[0].temp;
+        const endTemp = nodes[nodes.length - 1].temp;
+        const minTemp = Math.min(...nodes.map((n) => n.temp));
+        const maxTemp = Math.max(...nodes.map((n) => n.temp));
+        const maxPop = Math.max(...nodes.map((n) => n.pop));
+        const maxWind = Math.max(...nodes.map((n) => n.wind));
+        const maxGust = Math.max(...nodes.map((n) => n.gusts));
+
+        const parts = [];
+        const hasWetCode = domRank >= 4;
+        const likelihood = maxPop >= 65 ? "likely" : maxPop >= 35 ? "possible" : "slight chance";
+
+        // 1. Sky / active weather phrase (integrating precip chance naturally without repetition)
+        if (hasWetCode) {
+          const wetName = conditionPhrase(domCode);
+          const cap = wetName.charAt(0).toUpperCase() + wetName.slice(1);
+          if (maxPop >= 25) {
+            parts.push(`${cap} ${likelihood === "slight chance" ? "possible" : likelihood} (${maxPop}%)`);
+          } else {
+            parts.push(cap);
+          }
+        } else {
+          const firstRank = weatherSeverityRank(nodes[0].code);
+          const lastRank = weatherSeverityRank(nodes[nodes.length - 1].code);
+          let skyText = conditionPhrase(domCode);
+          if (domRank < 3 && firstRank !== lastRank) {
+            if (lastRank < firstRank && lastRank <= 1) {
+              skyText = `clearing to ${conditionPhrase(nodes[nodes.length - 1].code)}`;
+            } else if (lastRank > firstRank && lastRank >= 2) {
+              skyText = `turning ${nodes[nodes.length - 1].code === 3 ? "overcast" : "partly cloudy"}`;
+            }
+          }
+          parts.push(skyText.charAt(0).toUpperCase() + skyText.slice(1));
+        }
+
+        // 2. Temperature trajectory
+        const delta = endTemp - startTemp;
+        if (maxTemp - startTemp >= 2.2 && maxTemp - endTemp >= 2.2) {
+          parts.push(`peaking near ${formatTemp(maxTemp)} then dipping to ${formatTemp(endTemp)}`);
+        } else if (startTemp - minTemp >= 2.2 && endTemp - minTemp >= 2.2) {
+          parts.push(`dipping near ${formatTemp(minTemp)} then rising to ${formatTemp(endTemp)}`);
+        } else if (delta >= 2.2) {
+          parts.push(`warming to ${formatTemp(endTemp)}`);
+        } else if (delta <= -2.2) {
+          parts.push(`cooling to ${formatTemp(endTemp)}`);
+        } else {
+          parts.push(`steady around ${formatTemp(endTemp)}`);
+        }
+
+        // 3. Precipitation outlook (only add separately when sky phrase was dry/fog)
+        if (!hasWetCode) {
+          if (maxPop >= 25) {
+            const wetNode = nodes.find((n) => n.pop === maxPop) || nodes[0];
+            const pType = wetNode.precipKind === "snow"
+              ? "snow"
+              : wetNode.precipKind === "mix"
+                ? "wintry mix"
+                : "rain";
+            parts.push(`${pType} ${likelihood} (${maxPop}%)`);
+          } else {
+            parts.push("staying dry");
+          }
+        }
+
+        // 4. Notable wind
+        if (maxGust >= 38) {
+          parts.push(`gusty to ${formatWind(maxGust)}`);
+        } else if (maxWind >= 24) {
+          parts.push(`breezy (${formatWind(maxWind)})`);
+        }
+
+        return parts.join(", ") + ".";
+      }
+
+      // Render Plain-Text Weather Summary (Now + Next 4h / 8h / 12h + Important Info)
+      function renderWeatherSummary(data, startIdx) {
+        const cur = data.current;
+        const hourly = data.hourly;
+        const daily = data.daily;
+        const currentNode = buildHourlyNode(data, startIdx, { isNow: true });
+
+        const next12 = [];
+        for (let offset = 1; offset <= 12; offset++) {
+          const idx = startIdx + offset;
+          if (idx < hourly.time.length) {
+            next12.push(buildHourlyNode(data, idx, { isNow: false }));
+          }
+        }
+        const all12 = [currentNode, ...next12];
+
+        // 1. Lead Narrative: Current Conditions + Overall Next 12 Hours
+        const curDir = compassDirection(cur.wind_direction_10m);
+        const curFeelsGap = Math.abs(cur.apparent_temperature - cur.temperature_2m);
+        const feelsClause = curFeelsGap >= 1.8 ? ` (feels like ${formatTemp(cur.apparent_temperature)})` : "";
+        const curGust = cur.wind_gusts_10m ?? currentNode.gusts;
+        const gustClause = curGust != null && curGust >= 30 && curGust >= cur.wind_speed_10m + 10
+          ? ` (gusting to ${formatWind(curGust)})`
+          : "";
+        const windClause = cur.wind_speed_10m < 5
+          ? "calm winds"
+          : `${windDescription(cur.wind_speed_10m).toLowerCase()} ${formatWind(cur.wind_speed_10m)}${curDir ? " " + curDir : ""} wind${gustClause}`;
+
+        const nowSentence = `Currently ${formatTemp(cur.temperature_2m)}${feelsClause} under ${conditionPhrase(cur.weather_code)}, with ${windClause} and ${Math.round(cur.relative_humidity_2m)}% humidity.`;
+
+        let next12Sentence = "";
+        if (next12.length > 0) {
+          const temps12 = all12.map((n) => n.temp);
+          const min12 = Math.min(...temps12);
+          const max12 = Math.max(...temps12);
+          const end12 = next12[next12.length - 1];
+          const maxIdx = temps12.indexOf(max12);
+          const minIdx = temps12.indexOf(min12);
+
+          let tempArc = "";
+          if (max12 - min12 < 2.2) {
+            tempArc = `temperatures will hold steady near ${formatTemp(end12.temp)}`;
+          } else if (maxIdx > 0 && maxIdx < temps12.length - 1 && max12 - end12.temp >= 2) {
+            tempArc = `temperatures will climb to ${formatTemp(max12)} before cooling to ${formatTemp(end12.temp)}`;
+          } else if (minIdx > 0 && minIdx < temps12.length - 1 && end12.temp - min12 >= 2) {
+            tempArc = `temperatures will dip to ${formatTemp(min12)} before warming to ${formatTemp(end12.temp)}`;
+          } else if (end12.temp > cur.temperature_2m) {
+            tempArc = `temperatures will rise toward ${formatTemp(max12)}`;
+          } else {
+            tempArc = `temperatures will cool toward ${formatTemp(min12)}`;
+          }
+
+          const wetHours = next12.filter((n) => getPrecipClass(n.code) !== "dry" || n.pop >= 35);
+          let precipArc = "";
+          if (wetHours.length > 0) {
+            const firstWet = wetHours[0];
+            const firstWetLabel = weatherSeverityRank(firstWet.code) >= 4
+              ? conditionPhrase(firstWet.code)
+              : (firstWet.precipKind === "snow" ? "snow" : firstWet.precipKind === "mix" ? "wintry mix" : "rain");
+            const firstStorm = wetHours.find((n) => [95, 96, 99].includes(n.code));
+            const currentlyWet = getPrecipClass(cur.weather_code) !== "dry";
+            if (currentlyWet && wetHours.length >= 8) {
+              precipArc = `with ${firstWetLabel} continuing at times`;
+            } else if (currentlyWet) {
+              precipArc = `with ${firstWetLabel} tapering off after ${wetHours[wetHours.length - 1].label}`;
+            } else if (firstStorm && firstStorm !== firstWet) {
+              precipArc = `with ${firstWetLabel} starting around ${firstWet.label} and thunderstorms around ${firstStorm.label}`;
+            } else {
+              precipArc = `with ${firstWetLabel} possible starting around ${firstWet.label}`;
+            }
+          } else {
+            const dom12 = dominantCode(next12);
+            precipArc = `staying dry with ${conditionPhrase(dom12)}`;
+          }
+
+          next12Sentence = ` Over the next 12 hours, ${tempArc}, ${precipArc}.`;
+        }
+
+        el.summaryLead.textContent = nowSentence + next12Sentence;
+
+        // 2. Structured 4-Hour, 8-Hour & 12-Hour Outlook Rows
+        const blocks = [
+          {
+            badge: "Next 4 hrs",
+            nodes: next12.slice(0, 4),
+            startLabel: formatHourLabel(currentNode.hourIso),
+            refTemp: cur.temperature_2m
+          },
+          {
+            badge: "4–8 hrs",
+            nodes: next12.slice(4, 8),
+            startLabel: next12[3] ? next12[3].label : "",
+            refTemp: next12[3] ? next12[3].temp : cur.temperature_2m
+          },
+          {
+            badge: "8–12 hrs",
+            nodes: next12.slice(8, 12),
+            startLabel: next12[7] ? next12[7].label : "",
+            refTemp: next12[7] ? next12[7].temp : cur.temperature_2m
+          }
+        ].filter((b) => b.nodes.length > 0);
+
+        el.summaryHorizons.innerHTML = blocks
+          .map((b) => {
+            const endLbl = b.nodes[b.nodes.length - 1].label;
+            const rangeLbl = b.startLabel && endLbl ? `${b.startLabel} – ${endLbl}` : endLbl;
+            const desc = describeHorizonBlock(b.nodes, b.refTemp);
+            return `
+              <div class="summary-horizon-row">
+                <div class="summary-horizon-meta">
+                  <span class="summary-horizon-badge">${b.badge}</span>
+                  <span class="summary-horizon-time">${escapeHtml(rangeLbl)}</span>
+                </div>
+                <div class="summary-horizon-text">${escapeHtml(desc)}</div>
+              </div>
+            `;
+          })
+          .join("");
+
+        // 3. Important Weather Information ("Heads Up")
+        const notes = [];
+
+        // A. Thunderstorms / Hail
+        const stormNodes = all12.filter((n) => [95, 96, 99].includes(n.code));
+        if (stormNodes.length > 0) {
+          const hasHail = stormNodes.some((n) => [96, 99].includes(n.code));
+          const spanText = stormNodes.length === 1
+            ? `around ${stormNodes[0].label}`
+            : `between ${stormNodes[0].label} and ${stormNodes[stormNodes.length - 1].label}`;
+          notes.push({
+            level: "bad",
+            priority: 1,
+            text: `${hasHail ? "Thunderstorms with hail potential" : "Thunderstorm risk"} ${spanText}.`
+          });
+        }
+
+        // B. Freezing Rain / Ice Risk
+        const iceNodes = all12.filter((n) => [56, 57, 66, 67].includes(n.code));
+        if (iceNodes.length > 0) {
+          const spanText = iceNodes.length === 1
+            ? `around ${iceNodes[0].label}`
+            : `from ${iceNodes[0].label} to ${iceNodes[iceNodes.length - 1].label}`;
+          notes.push({
+            level: "bad",
+            priority: 2,
+            text: `Freezing precipitation and icy surfaces possible ${spanText}.`
+          });
+        }
+
+        // C. Precipitation Totals & Snowfall in Next 12h
+        const totalPrecipMm = next12.reduce((sum, n) => sum + (n.precip || 0), 0);
+        const totalSnowCm = next12.reduce((sum, n) => sum + (n.snowfall || 0), 0);
+        const maxPop12 = next12.length ? Math.max(...next12.map((n) => n.pop)) : 0;
+        const peakPopNode = next12.find((n) => n.pop === maxPop12);
+        if (totalSnowCm >= 0.5) {
+          notes.push({
+            level: totalSnowCm >= 5 ? "bad" : "warn",
+            priority: 3,
+            text: `Snow accumulation around ${formatSnowAmount(totalSnowCm)} expected over the next 12 hours.`
+          });
+        } else if (totalPrecipMm >= 1.5 || maxPop12 >= 50) {
+          const amtText = totalPrecipMm >= 0.5 ? ` (~${formatPrecipAmount(totalPrecipMm)} total)` : "";
+          const peakText = peakPopNode ? `, peaking at ${maxPop12}% around ${peakPopNode.label}` : "";
+          notes.push({
+            level: totalPrecipMm >= 12 ? "bad" : "warn",
+            priority: 3,
+            text: `Wet weather ahead${peakText}${amtText}.`
+          });
+        }
+
+        // D. Strong Winds / Gusts
+        const maxGustNode = all12.reduce((best, n) => (n.gusts > best.gusts ? n : best), all12[0]);
+        const maxWindNode = all12.reduce((best, n) => (n.wind > best.wind ? n : best), all12[0]);
+        if (maxGustNode && (maxGustNode.gusts >= 38 || maxWindNode.wind >= 28)) {
+          const when = maxGustNode.isNow ? "right now" : `around ${maxGustNode.label}`;
+          notes.push({
+            level: maxGustNode.gusts >= 65 ? "bad" : "warn",
+            priority: 4,
+            text: `Windy conditions with gusts up to ${formatWind(maxGustNode.gusts)} ${when}.`
+          });
+        }
+
+        // E. Fog / Low Visibility
+        const visNodes = all12.filter((n) => n.visibility != null && Number.isFinite(n.visibility));
+        const minVisNode = visNodes.length ? visNodes.reduce((a, b) => (b.visibility < a.visibility ? b : a)) : null;
+        const fogNodes = all12.filter((n) => [45, 48].includes(n.code));
+        if ((minVisNode && minVisNode.visibility < 3000) || fogNodes.length > 0) {
+          const target = minVisNode && minVisNode.visibility < 3000 ? minVisNode : fogNodes[0];
+          const visText = minVisNode && minVisNode.visibility < 3000 ? ` (down to ${formatVisibility(minVisNode.visibility)})` : "";
+          const when = target.isNow ? "now" : `around ${target.label}`;
+          notes.push({
+            level: minVisNode && minVisNode.visibility < 800 ? "bad" : "warn",
+            priority: 5,
+            text: `Reduced visibility / fog ${when}${visText}.`
+          });
+        }
+
+        // F. Temperature Extremes (Freezing / Heat Stress) & Sharp Swings
+        const coldestNode = all12.reduce((a, b) => (b.temp < a.temp ? b : a));
+        const hottestFeelsNode = all12.reduce((a, b) => (b.feels > a.feels ? b : a));
+        if (coldestNode.temp <= 0) {
+          const when = coldestNode.isNow ? "currently" : `by ${coldestNode.label}`;
+          notes.push({
+            level: coldestNode.temp <= -10 ? "bad" : "warn",
+            priority: 6,
+            text: `Freezing temperatures (${formatTemp(coldestNode.temp)}) ${when} — watch for frost or slick spots.`
+          });
+        } else if (hottestFeelsNode.feels >= 32) {
+          const when = hottestFeelsNode.isNow ? "now" : `around ${hottestFeelsNode.label}`;
+          notes.push({
+            level: hottestFeelsNode.feels >= 38 ? "bad" : "warn",
+            priority: 6,
+            text: `High heat index: feels like ${formatTemp(hottestFeelsNode.feels)} ${when} — stay hydrated.`
+          });
+        }
+
+        const tempSwing = Math.max(...all12.map((n) => n.temp)) - Math.min(...all12.map((n) => n.temp));
+        if (tempSwing >= 6.5) {
+          const hiNode = all12.reduce((a, b) => (b.temp > a.temp ? b : a));
+          const loNode = all12.reduce((a, b) => (b.temp < a.temp ? b : a));
+          notes.push({
+            level: "info",
+            priority: 7,
+            text: `Notable ${formatTempDelta(tempSwing)} temperature swing over the next 12 hours (${formatTemp(loNode.temp)} to ${formatTemp(hiNode.temp)}).`
+          });
+        } else if (Math.abs(cur.apparent_temperature - cur.temperature_2m) >= 3) {
+          const feelType = cur.apparent_temperature < cur.temperature_2m ? "Wind chill makes it feel" : "Humidity makes it feel";
+          notes.push({
+            level: "info",
+            priority: 7,
+            text: `${feelType} ${formatTempDelta(cur.apparent_temperature - cur.temperature_2m)} ${cur.apparent_temperature < cur.temperature_2m ? "colder" : "warmer"} than the air temperature.`
+          });
+        }
+
+        // G. Peak UV Index in Next 12h
+        const uvNodes = all12.filter((n) => n.uv != null && Number.isFinite(n.uv));
+        if (uvNodes.length > 0) {
+          const peakUvNode = uvNodes.reduce((a, b) => (b.uv > a.uv ? b : a));
+          if (peakUvNode.uv >= 3) {
+            const cat = uvCategory(peakUvNode.uv);
+            const when = peakUvNode.isNow ? "now" : `around ${peakUvNode.label}`;
+            notes.push({
+              level: peakUvNode.uv >= 6 ? "warn" : "info",
+              priority: peakUvNode.uv >= 6 ? 5.5 : 8,
+              text: `${cat} UV index (${peakUvNode.uv.toFixed(0)}) ${when}${peakUvNode.uv >= 6 ? " — sun protection recommended" : ""}.`
+            });
+          }
+        }
+
+        // H. Dew Point / Dry Air
+        const maxDewNode = all12.filter((n) => n.dewPoint != null).reduce((a, b) => (!a || b.dewPoint > a.dewPoint ? b : a), null);
+        if (maxDewNode && maxDewNode.dewPoint >= 18.5) {
+          notes.push({
+            level: maxDewNode.dewPoint >= 22 ? "warn" : "info",
+            priority: 9,
+            text: `Muggy air ahead with dew points near ${formatTemp(maxDewNode.dewPoint)}.`
+          });
+        } else if (cur.relative_humidity_2m <= 25) {
+          notes.push({
+            level: "info",
+            priority: 9,
+            text: `Very dry air (${Math.round(cur.relative_humidity_2m)}% humidity).`
+          });
+        }
+
+        // I. Daylight milestone in next 12h + calm fallback
+        const sunrises = Array.isArray(daily.sunrise) ? daily.sunrise : [];
+        const sunsets = Array.isArray(daily.sunset) ? daily.sunset : [];
+        const nowMin = isoToMinutes(cur.time || currentNode.hourIso);
+        const end12Min = nowMin + 12 * 60;
+        const upcomingSun = [];
+        sunrises.slice(0, 2).forEach((t) => {
+          const m = isoToMinutes(t);
+          if (m > nowMin && m <= end12Min) upcomingSun.push({ label: "Sunrise", time: formatClockTime(t), m });
+        });
+        sunsets.slice(0, 2).forEach((t) => {
+          const m = isoToMinutes(t);
+          if (m > nowMin && m <= end12Min) upcomingSun.push({ label: "Sunset", time: formatClockTime(t), m });
+        });
+        upcomingSun.sort((a, b) => a.m - b.m);
+        if (upcomingSun.length > 0 && notes.length < 4) {
+          notes.push({
+            level: "info",
+            priority: 10,
+            text: upcomingSun.map((s) => `${s.label} at ${s.time}`).join(" · ") + "."
+          });
+        }
+
+        const hasHazards = notes.some((n) => n.level === "bad" || n.level === "warn");
+        if (!hasHazards) {
+          notes.unshift({
+            level: "info",
+            priority: 0,
+            text: "No major weather hazards expected over the next 12 hours."
+          });
+        }
+
+        notes.sort((a, b) => a.priority - b.priority);
+        const topNotes = notes.slice(0, 5);
+
+        el.summaryNotes.innerHTML = `
+          <span class="summary-notes-title">Important Weather Info</span>
+          <div class="summary-notes-list">
+            ${topNotes
+              .map(
+                (n) => `
+              <div class="summary-note-item ${n.level}">
+                <span class="summary-note-dot" aria-hidden="true"></span>
+                <span>${escapeHtml(n.text)}</span>
+              </div>`
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      // Build mini precipitation icon for hourly list rows
+      function getMiniPrecipIcon(kind) {
+        if (kind === "snow") {
+          return `<svg width="10" height="10" viewBox="-5 -5 10 10" fill="none" aria-hidden="true"><g stroke="#4E7EA8" stroke-width="1.35" stroke-linecap="round"><line x1="0" y1="-3.8" x2="0" y2="3.8"/><line x1="-3.3" y1="-1.9" x2="3.3" y2="1.9"/><line x1="-3.3" y1="1.9" x2="3.3" y2="-1.9"/></g></svg>`;
+        }
+        return `<svg width="8" height="10" viewBox="-4 -7 8 11" fill="none" aria-hidden="true"><path d="M0 -6 C2.1 -2.8 3 -1 3 0.6 A3 3 0 0 1 -3 0.6 C-3 -1 -2.1 -2.8 0 -6 Z" fill="#3274B5"/></svg>`;
+      }
+
+      // Render 7-Day Forecast with Dates + Expandable Hour-by-Hour View
+      function renderDailySection() {
+        const data = state.weather;
+        if (!data || !data.daily) return;
+
+        const cur = data.current;
+        const hourly = data.hourly;
+        const daily = data.daily;
+        const daysCount = Math.min(7, daily.time.length);
+        const mins = daily.temperature_2m_min.slice(0, daysCount);
+        const maxs = daily.temperature_2m_max.slice(0, daysCount);
+        const weekMin = Math.min(...mins);
+        const weekMax = Math.max(...maxs);
+        const span = Math.max(weekMax - weekMin, 1);
+
+        if (state.selectedDayIndex != null && state.selectedDayIndex >= daysCount) {
+          state.selectedDayIndex = null;
+        }
+
+        const currentHourKey = cur.time ? cur.time.slice(0, 13) + ":00" : "";
+        let currentStartIdx = hourly.time.indexOf(currentHourKey);
+        if (currentStartIdx === -1) {
+          currentStartIdx = hourly.time.findIndex((t) => t >= cur.time);
+          if (currentStartIdx === -1) currentStartIdx = 0;
+        }
+
+        let dailyHtml = "";
+        for (let i = 0; i < daysCount; i++) {
+          const dateStr = daily.time[i];
+          const dName = formatDayName(dateStr, i);
+          const dDate = formatDayDate(dateStr, i);
+          const dInfo = getWeatherInfo(daily.weather_code[i], 1);
+          const dMin = daily.temperature_2m_min[i];
+          const dMax = daily.temperature_2m_max[i];
+          const dPop = daily.precipitation_probability_max?.[i] ?? 0;
+
+          const leftPct = ((dMin - weekMin) / span) * 100;
+          const widthPct = Math.max(((dMax - dMin) / span) * 100, 6);
+          const isSelected = state.selectedDayIndex === i;
+
+          let detailHtml = "";
+          if (isSelected) {
+            // Collect hourly forecast entries for this specific date (if available)
+            const dayIndices = [];
+            if (Array.isArray(hourly.time)) {
+              for (let k = 0; k < hourly.time.length; k++) {
+                if (hourly.time[k].startsWith(dateStr)) {
+                  dayIndices.push(k);
+                }
+              }
+            }
+
+            // For Today, start from current hour onward (if remaining hours exist)
+            let visibleIndices = dayIndices;
+            if (i === 0 && dayIndices.length > 0) {
+              const remaining = dayIndices.filter((k) => k >= currentStartIdx);
+              if (remaining.length > 0) visibleIndices = remaining;
+            }
+
+            const dayHourNodes = visibleIndices.map((k) =>
+              buildHourlyNode(data, k, { isNow: i === 0 && k === currentStartIdx })
+            );
+
+            // Day summary stats strip
+            const stats = [];
+            const dPrecipSum = daily.precipitation_sum?.[i] ?? 0;
+            const dSnowSum = daily.snowfall_sum?.[i] ?? 0;
+            if (dSnowSum >= 0.2) {
+              stats.push(`<span>Snow <strong>${formatSnowAmount(dSnowSum)}</strong> (${dPop}%)</span>`);
+            } else if (dPrecipSum >= 0.3 || dPop >= 15) {
+              const amt = dPrecipSum >= 0.3 ? ` · ${formatPrecipAmount(dPrecipSum)}` : "";
+              stats.push(`<span>Precip <strong>${dPop}%${amt}</strong></span>`);
+            } else {
+              stats.push(`<span>Precip <strong>${dPop}%</strong></span>`);
+            }
+
+            const dWindMax = daily.wind_speed_10m_max?.[i];
+            const dGustMax = daily.wind_gusts_10m_max?.[i];
+            if (dWindMax != null) {
+              const gustNote = dGustMax != null && dGustMax >= dWindMax + 12 ? ` (gusts ${formatWind(dGustMax)})` : "";
+              stats.push(`<span>Wind <strong>${formatWind(dWindMax)}</strong>${gustNote}</span>`);
+            }
+
+            const dUvMax = daily.uv_index_max?.[i];
+            if (dUvMax != null && dUvMax >= 1) {
+              stats.push(`<span>UV <strong>${Math.round(dUvMax)}</strong> (${uvCategory(dUvMax)})</span>`);
+            }
+
+            const dRise = daily.sunrise?.[i];
+            const dSet = daily.sunset?.[i];
+            if (dRise && dSet) {
+              stats.push(`<span>Sun <strong>${formatClockTime(dRise)} – ${formatClockTime(dSet)}</strong></span>`);
+            }
+
+            let hourlyBodyHtml = "";
+            if (dayHourNodes.length === 0) {
+              hourlyBodyHtml = `<div class="day-hourly-unavailable">Hour-by-hour forecast is not available for this day.</div>`;
+            } else if (state.dayDetailView === "chart") {
+              const COL_W = 68;
+              const totalW = dayHourNodes.length * COL_W;
+              const baseMin = isoToMinutes(dayHourNodes[0].hourIso);
+              const maxMinSpan = (dayHourNodes.length - 1) * 60;
+              const daySunMarkers = [];
+              const pushDaySun = (isoStr, type) => {
+                if (!isoStr || Number.isNaN(baseMin)) return;
+                const diffMin = isoToMinutes(isoStr) - baseMin;
+                if (diffMin >= 0 && diffMin <= maxMinSpan) {
+                  const x = (diffMin / 60) * COL_W + COL_W / 2;
+                  daySunMarkers.push({
+                    type,
+                    x: Math.max(36, Math.min(totalW - 36, x)),
+                    clockLabel: formatClockTime(isoStr)
+                  });
+                }
+              };
+              pushDaySun(dRise, "sunrise");
+              pushDaySun(dSet, "sunset");
+
+              hourlyBodyHtml = `
+                <div class="hourly-scroll">
+                  ${buildHourlyChartMarkup(dayHourNodes, daySunMarkers, state.series, `day-${i}`, `${formatFullDayTitle(dateStr, i)} hourly chart`)}
+                </div>
+              `;
+            } else {
+              const rowsHtml = dayHourNodes
+                .map((h) => {
+                  const hasPrecipInfo = h.pop > 0 || h.hasHailRisk || getPrecipClass(h.code) !== "dry";
+                  const precipCell = hasPrecipInfo
+                    ? `<span class="day-hour-precip">${getMiniPrecipIcon(h.precipKind)}<span>${h.pop}%</span>${h.hasHailRisk ? `<span class="hail-dot-key" title="Hail / ice risk"></span>` : ""}</span>`
+                    : `<span class="day-hour-precip dry">0%</span>`;
+                  return `
+                    <div class="day-hour-row${h.isNow ? " is-now" : ""}">
+                      <span class="day-hour-time">${escapeHtml(h.label)}</span>
+                      <span class="day-hour-icon-wrap">
+                        <span class="hour-comfort-dot ${h.eval.level}" title="${escapeHtml(h.eval.headline)}"></span>
+                        <span class="day-hour-icon" aria-hidden="true">${getWeatherSvg(h.icon)}</span>
+                      </span>
+                      <span class="day-hour-cond">
+                        <span class="day-hour-label">${escapeHtml(h.info.label)}</span>
+                        <span class="day-hour-sub">Feels ${formatTemp(h.feels)} · ${h.humidity}% RH</span>
+                      </span>
+                      ${precipCell}
+                      <span class="day-hour-metrics">
+                        <span class="day-hour-temp">${formatTemp(h.temp)}</span>
+                        <span class="day-hour-wind">${formatWind(h.wind)}</span>
+                      </span>
+                    </div>
+                  `;
+                })
+                .join("");
+
+              hourlyBodyHtml = `<div class="day-hourly-list" role="region" aria-label="Hour by hour forecast for ${escapeHtml(formatFullDayTitle(dateStr, i))}">${rowsHtml}</div>`;
+            }
+
+            const viewToggleHtml = dayHourNodes.length > 0
+              ? `
+                <div class="day-view-toggle" role="group" aria-label="Hourly display mode">
+                  <button type="button" class="day-view-btn${state.dayDetailView === "list" ? " active" : ""}" data-view="list">Hourly</button>
+                  <button type="button" class="day-view-btn${state.dayDetailView === "chart" ? " active" : ""}" data-view="chart">Graph</button>
+                </div>`
+              : "";
+
+            const hoursHint = dayHourNodes.length > 0
+              ? (i === 0 ? `${dayHourNodes.length} hrs remaining` : `${dayHourNodes.length} hrs`)
+              : "Daily overview";
+
+            detailHtml = `
+              <div class="day-detail">
+                <div class="day-detail-header">
+                  <div>
+                    <div class="day-detail-title">${escapeHtml(formatFullDayTitle(dateStr, i))}</div>
+                    <div class="day-detail-sub">${escapeHtml(dInfo.label)} · ${hoursHint}</div>
+                  </div>
+                  ${viewToggleHtml}
+                </div>
+                <div class="day-stats-strip">
+                  ${stats.map((st) => `<span class="day-stat-pill">${st}</span>`).join("")}
+                </div>
+                ${hourlyBodyHtml}
+              </div>
+            `;
+          }
+
+          dailyHtml += `
+            <div class="day-item${isSelected ? " selected" : ""}">
+              <button type="button" class="day-row" data-day-index="${i}" aria-expanded="${isSelected}">
+                <span class="day-label-col">
+                  <span class="day-name">${escapeHtml(dName)}</span>
+                  <span class="day-date">${escapeHtml(dDate)}</span>
+                </span>
+                <div class="day-icon-col">
+                  <div class="day-icon" aria-hidden="true">${getWeatherSvg(dInfo.icon)}</div>
+                  ${dPop >= 15 ? `<span class="day-pop">${dPop}%</span>` : ""}
+                </div>
+                <span class="day-low">${formatTemp(dMin)}</span>
+                <div class="range-track" aria-hidden="true">
+                  <div class="range-fill" style="left:${leftPct.toFixed(1)}%;width:${Math.min(widthPct, 100 - leftPct).toFixed(1)}%;"></div>
+                </div>
+                <span class="day-high">${formatTemp(dMax)}</span>
+                <span class="day-chevron" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                  </svg>
+                </span>
+              </button>
+              ${detailHtml}
+            </div>
+          `;
+        }
+        el.dailyList.innerHTML = dailyHtml;
+      }
+
+      // Render weather + comfort evaluation
+      function renderWeather() {
+        const data = state.weather;
+        const loc = state.location;
+        if (!data || !loc) return;
+
+        const cur = data.current;
+        const hourly = data.hourly;
+        const daily = data.daily;
+        const profile = state.profile;
+
+        const info = getWeatherInfo(cur.weather_code, cur.is_day);
+        document.body.setAttribute("data-theme", info.theme);
+
+        // Hero
+        el.locationName.textContent = loc.name;
+        const timeText = cur.time ? `Updated ${formatClockTime(cur.time)}` : "";
+        el.locationMeta.textContent = [loc.subtitle, timeText].filter(Boolean).join(" • ");
+
+        el.heroIcon.innerHTML = getWeatherSvg(info.icon);
+        el.heroTemp.textContent = formatTemp(cur.temperature_2m);
+        el.heroCondition.textContent = info.label;
+
+        const todayHigh = daily.temperature_2m_max?.[0];
+        const todayLow = daily.temperature_2m_min?.[0];
+        el.heroHiLo.innerHTML = `<span>H: ${formatTemp(todayHigh)}</span><span>L: ${formatTemp(todayLow)}</span>`;
+
+        // Key metrics
+        el.feelsLikeVal.textContent = formatTemp(cur.apparent_temperature);
+        el.feelsLikeSub.textContent = feelsLikeDescription(cur.temperature_2m, cur.apparent_temperature);
+
+        el.humidityVal.textContent = `${Math.round(cur.relative_humidity_2m)}%`;
+        el.humiditySub.textContent = humidityDescription(cur.relative_humidity_2m);
+
+        el.windVal.textContent = formatWind(cur.wind_speed_10m);
+        const dir = compassDirection(cur.wind_direction_10m);
+        el.windSub.textContent = `${windDescription(cur.wind_speed_10m)}${dir ? " · " + dir : ""}`;
+
+        // Sun Strip (next upcoming sunrise & sunset, or today's)
+        const sunrises = Array.isArray(daily.sunrise) ? daily.sunrise : [];
+        const sunsets = Array.isArray(daily.sunset) ? daily.sunset : [];
+        const nextSunrise = sunrises.find((t) => t >= cur.time) || sunrises[0];
+        const nextSunset = sunsets.find((t) => t >= cur.time) || sunsets[0];
+        el.sunriseTime.textContent = nextSunrise ? formatClockTime(nextSunrise) : "—";
+        el.sunsetTime.textContent = nextSunset ? formatClockTime(nextSunset) : "—";
+
+        // 24-Hour slice + comfort evaluation + inline Sunrise/Sunset events
+        const currentHourKey = cur.time ? cur.time.slice(0, 13) + ":00" : "";
+        let startIdx = hourly.time.indexOf(currentHourKey);
+        if (startIdx === -1) {
+          startIdx = hourly.time.findIndex((t) => t >= cur.time);
+          if (startIdx === -1) startIdx = 0;
+        }
+
+        // Plain-text Weather Summary (Now + 4h / 8h / 12h + Important Info)
+        renderWeatherSummary(data, startIdx);
+
+        const hoursCount = Math.min(24, hourly.time.length - startIdx);
+        const hourEvaluations = [];
+        const hourNodes = [];
+
+        for (let i = 0; i < hoursCount; i++) {
+          const idx = startIdx + i;
+          const node = buildHourlyNode(data, idx, { isNow: i === 0, profile });
+          hourEvaluations.push({ label: node.label, level: node.eval.level });
+          hourNodes.push(node);
+        }
+
+        // Compute subtle fractional X-positions for Sunrise & Sunset within the 24h grid
+        const COL_W = 68;
+        const totalW = hourNodes.length * COL_W;
+        const baseMin = hourNodes.length ? isoToMinutes(hourNodes[0].hourIso) : NaN;
+        const maxMinSpan = (hourNodes.length - 1) * 60;
+        const nowCompareIso = cur.time || (hourNodes[0]?.hourIso ?? "");
+        const sunMarkers = [];
+
+        const pushSunMarker = (isoStr, type) => {
+          if (!isoStr || isoStr <= nowCompareIso || Number.isNaN(baseMin)) return;
+          const diffMin = isoToMinutes(isoStr) - baseMin;
+          if (diffMin >= 0 && diffMin <= maxMinSpan) {
+            const x = (diffMin / 60) * COL_W + COL_W / 2;
+            sunMarkers.push({
+              type,
+              x: Math.max(36, Math.min(totalW - 36, x)),
+              clockLabel: formatClockTime(isoStr)
+            });
+          }
+        };
+        sunrises.slice(0, 3).forEach((t) => pushSunMarker(t, "sunrise"));
+        sunsets.slice(0, 3).forEach((t) => pushSunMarker(t, "sunset"));
+
+        const prevScroll = el.hourlyList.scrollLeft;
+        el.hourlyList.innerHTML = buildHourlyChartMarkup(hourNodes, sunMarkers, state.series, "main", "24-hour trend chart");
         el.hourlyList.scrollLeft = prevScroll;
-        el.precipLegend.style.display = s.precip ? "flex" : "none";
+        el.precipLegend.style.display = state.series.precip ? "flex" : "none";
 
         // Current Comfort Card
         const currentEval = evaluateComfort(
@@ -3519,41 +4725,8 @@
         el.comfortWindowText.innerHTML = findBestWindow(hourEvaluations);
         el.comfortRangeSummary.textContent = `Target: ${formatTemp(profile.minTempC)}–${formatTemp(profile.maxTempC)}`;
 
-        // 7-Day Forecast
-        const daysCount = Math.min(7, daily.time.length);
-        const mins = daily.temperature_2m_min.slice(0, daysCount);
-        const maxs = daily.temperature_2m_max.slice(0, daysCount);
-        const weekMin = Math.min(...mins);
-        const weekMax = Math.max(...maxs);
-        const span = Math.max(weekMax - weekMin, 1);
-
-        let dailyHtml = "";
-        for (let i = 0; i < daysCount; i++) {
-          const dName = formatDayName(daily.time[i], i);
-          const dInfo = getWeatherInfo(daily.weather_code[i], 1);
-          const dMin = daily.temperature_2m_min[i];
-          const dMax = daily.temperature_2m_max[i];
-          const dPop = daily.precipitation_probability_max?.[i] ?? 0;
-
-          const leftPct = ((dMin - weekMin) / span) * 100;
-          const widthPct = Math.max(((dMax - dMin) / span) * 100, 6);
-
-          dailyHtml += `
-            <div class="day-row">
-              <span class="day-name">${dName}</span>
-              <div class="day-icon-col">
-                <div class="day-icon" aria-hidden="true">${getWeatherSvg(dInfo.icon)}</div>
-                ${dPop >= 15 ? `<span class="day-pop">${dPop}%</span>` : ""}
-              </div>
-              <span class="day-low">${formatTemp(dMin)}</span>
-              <div class="range-track" aria-hidden="true">
-                <div class="range-fill" style="left:${leftPct.toFixed(1)}%;width:${Math.min(widthPct, 100 - leftPct).toFixed(1)}%;"></div>
-              </div>
-              <span class="day-high">${formatTemp(dMax)}</span>
-            </div>
-          `;
-        }
-        el.dailyList.innerHTML = dailyHtml;
+        // 7-Day Forecast (with dates + selectable hour-by-hour expansion)
+        renderDailySection();
 
         el.loadingState.classList.remove("visible");
         el.weatherContent.classList.remove("hidden");
@@ -4084,9 +5257,9 @@
         const params = new URLSearchParams({
           latitude: String(loc.latitude),
           longitude: String(loc.longitude),
-          current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m",
-          hourly: "temperature_2m,apparent_temperature,relative_humidity_2m,wind_speed_10m,weather_code,precipitation_probability,rain,showers,snowfall,is_day",
-          daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset",
+          current: "temperature_2m,relative_humidity_2m,apparent_temperature,is_day,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation,cloud_cover",
+          hourly: "temperature_2m,apparent_temperature,relative_humidity_2m,dew_point_2m,wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code,precipitation_probability,precipitation,rain,showers,snowfall,visibility,uv_index,is_day",
+          daily: "weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,snowfall_sum,wind_speed_10m_max,wind_gusts_10m_max,uv_index_max,sunrise,sunset",
           timezone: "auto",
           forecast_days: "7"
         });
@@ -4097,6 +5270,12 @@
           const data = await res.json();
           if (!data.current || !data.hourly || !data.daily) {
             throw new Error("Incomplete weather data");
+          }
+          const changedCity = !state.location ||
+            state.location.latitude !== loc.latitude ||
+            state.location.longitude !== loc.longitude;
+          if (changedCity) {
+            state.selectedDayIndex = null;
           }
           state.location = loc;
           state.weather = data;
@@ -4478,6 +5657,25 @@
         saveChartSeries(state.series);
         updateSeriesButtons();
         renderWeather();
+      });
+
+      el.dailyList.addEventListener("click", (e) => {
+        const viewBtn = e.target.closest(".day-view-btn");
+        if (viewBtn) {
+          const mode = viewBtn.dataset.view;
+          if (mode === "list" || mode === "chart") {
+            state.dayDetailView = mode;
+            renderDailySection();
+          }
+          return;
+        }
+
+        const dayBtn = e.target.closest(".day-row");
+        if (!dayBtn) return;
+        const idx = Number(dayBtn.dataset.dayIndex);
+        if (Number.isNaN(idx)) return;
+        state.selectedDayIndex = state.selectedDayIndex === idx ? null : idx;
+        renderDailySection();
       });
 
       el.bannerClose.addEventListener("click", hideBanner);
